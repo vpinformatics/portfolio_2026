@@ -33,5 +33,11 @@ export default function sitemap() {
       changeFrequency: 'monthly',
       priority: 0.8,
     })),
+    ...['', '/features', '/faq'].map((page) => ({
+      url: `${siteUrl}/dayspark${page}`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    })),
   ];
 }

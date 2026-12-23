@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DaySpark: Alarm Clock, Reminder and Timer App for Android</title>
+<meta name="description" content="Free Android alarm clock with reminders, timers, calendar alarms and counters. Rings on silent and over the lock screen. No ads, no sign-up, works offline.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b1d3a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DaySpark">
+<meta property="og:title" content="DaySpark: Alarm Clock, Reminder and Timer App for Android">
+<meta property="og:description" content="Free Android alarm clock with reminders, timers, calendar alarms and counters. Rings on silent and over the lock screen. No ads, no sign-up, works offline.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://vpinformatics.in/dayspark">
+<meta property="og:url" content="https://vpinformatics.in/dayspark">
+<meta property="og:image" content="https://vpinformatics.in/dayspark/img/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="/dayspark/img/dayspark-icon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/dayspark/favicon.png">
+<link rel="apple-touch-icon" href="/dayspark/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/dayspark/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DaySpark", "operatingSystem": "Android 7.0 or newer", "applicationCategory": "UtilitiesApplication", "description": "Free Android app for alarms, reminders, timers, calendar alarms and counters. No ads, works offline.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "VP Informatics", "url": "https://vpinformatics.in/"}, "featureList": ["Any date, any repeat", "Rings until you answer", "Snooze your way", "Skip one ring", "Nine ringtones, or yours", "Vibrate only", "Templates", "Missed-alarm notice", "Find things fast", "Birthdays with age", "Notice in advance", "Loud or quiet", "Repeats that fit", "Type it as you say it", "Notes and sharing", "Before the start, or the end", "You choose what rings", "No holiday noise", "One timeline", "Several at once", "Start now or later", "Pause without opening the app", "Time left at a glance", "Rings when the app is closed", "Countdown before alarms", "Big + and − buttons", "History and streaks", "Starts fresh by itself", "Lock screen", "Home-screen widget", "Floating card", "Backgrounds", "Text effects", "Dark and light", "Settings by type", "Your formats", "Accessible", "Google Assistant", "Widget and Quick Settings tile", "Icon shortcuts", "Stop all and clean up", "Swipe to delete", "Backup and restore", "Alarm setup", "Time zone notice", "Large screens"]}</script>
+</head>
+<body data-time="now">
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header class="top"><div class="bar">
+<a class="logo" href="/dayspark" aria-label="DaySpark home"><img src="/dayspark/img/dayspark-wordmark.svg" width="148" height="36" alt="DaySpark"></a>
+<nav aria-label="Main"><a href="/dayspark" aria-current="page">Home</a><a href="/dayspark/features">Features</a><a href="/dayspark/faq">FAQ</a></nav>
+<a class="btn small" href="#get">Get DaySpark</a>
+</div></header>
+<main id="main">
+<section class="scene hero night" data-sky="now"><div class="wrap center">
+<h1><span>DaySpark, the alarm clock for more than mornings</span></h1>
+<p class="now" role="timer" aria-label="The time now"><b data-clock>10:09</b></p>
+<p class="lead">It is <span data-part>your day</span>. Meetings, medicine, birthdays and tea can all ring like a real alarm, over your lock screen, until you answer.</p>
+<div class="actions"><button type="button" class="btn big" data-demo>Make this page ring</button><a class="btn big ghost" href="/dayspark/features">See every feature</a></div>
+<p class="micro"><label><input type="checkbox" data-sound checked> With sound</label> Free Android app. No ads. Works offline.</p>
+</div><p class="scroll-on" aria-hidden="true">Scroll through a day</p></section>
+<section class="scene night flip" data-sky="6.4" data-label="6:30 AM"><div class="wrap duo">
+<div class="say"><p class="stamp"><time>6:30 AM</time></p><h2>It rings, even on silent</h2><p class="lead">Alarms use the alarm volume and open over your lock screen with Snooze and Dismiss. They come back after a restart.</p><ul class="points"><li>Any future date, or the repeat you need</li><li>Skip one ring without switching it off</li><li>Nobody answered? You get a missed-alarm notice</li></ul><a class="more" href="/dayspark/features#alarms">Everything about alarms</a></div>
+<div class="try"><div class="ui ring-card"><div class="next"><small>Next alarm</small><b>6:30 <i>AM</i></b><span>Wake up, weekdays</span></div>
+<div class="row"><span><b>Skip the next ring</b><small data-skip-text>Rings tomorrow at 6:30 AM</small></span><button type="button" class="switch" role="switch" aria-checked="false" aria-label="Skip the next ring" data-skip></button></div>
+<button type="button" class="btn wide" data-ring="6:30 AM alarm">Ring it now</button></div></div>
+</div></section>
+<section class="scene day flip" data-sky="9.8" data-label="9:50 AM"><div class="wrap duo">
+<div class="say"><p class="stamp"><time>9:50 AM</time></p><h2>The meeting is at ten</h2><p class="lead">Turn on calendar alarms and DaySpark rings before your events, not after you have missed them.</p><ul class="points"><li>All events, or only the ones you pick</li><li>5 to 60 minutes ahead, or your own number</li><li>Public holidays stay quiet</li></ul><a class="more" href="/dayspark/features#calendar">Everything about calendar alarms</a></div>
+<div class="try"><div class="ui"><h3>Today</h3>
+<div class="row"><span><b>Stand-up</b><small data-lead>Rings at 9:50, 10 min before</small></span><button type="button" class="switch" role="switch" aria-checked="true" aria-label="Ring for Stand-up"></button></div>
+<div class="row"><span><b>Client call</b><small>Rings at 11:20, 10 min before</small></span><button type="button" class="switch" role="switch" aria-checked="true" aria-label="Ring for Client call"></button></div>
+<div class="row"><span><b>Newsletter</b><small>Does not ring</small></span><button type="button" class="switch" role="switch" aria-checked="false" aria-label="Ring for Newsletter"></button></div>
+<div class="chips" role="group" aria-label="How long before"><button type="button" aria-pressed="false" data-min="5">5 min</button><button type="button" aria-pressed="true" data-min="10">10 min</button><button type="button" aria-pressed="false" data-min="30">30 min</button><button type="button" aria-pressed="false" data-min="60">60 min</button></div></div></div>
+</div></section>
+<section class="scene day gallery" data-sky="15.8"><div class="wrap center"><h2>See the real thing</h2><p class="lead">These are screenshots from the app, on an ordinary Android phone.</p></div><div class="show" role="group" aria-label="Screenshots of DaySpark"><ul tabindex="0"><li><figure><div class="device"><img src="/dayspark/screens/home.webp" width="720" height="1600" alt="DaySpark alarm list with the next alarm, search and filters" loading="lazy" decoding="async"></div><figcaption>Your alarms</figcaption></figure></li><li><figure><div class="device"><img src="/dayspark/screens/ring.webp" width="720" height="1600" alt="Full-screen DaySpark alarm with Snooze and Dismiss" loading="lazy" decoding="async"></div><figcaption>The ringing screen</figcaption></figure></li><li><figure><div class="device"><img src="/dayspark/screens/timeline.webp" width="720" height="1600" alt="DaySpark timeline of alarms, reminders, timers and calendar alarms in the order they ring" loading="lazy" decoding="async"></div><figcaption>Everything in one timeline</figcaption></figure></li><li><figure><div class="device"><img src="/dayspark/screens/notification.webp" width="720" height="1600" alt="DaySpark notifications showing the time left until the next alarm and reminder" loading="lazy" decoding="async"></div><figcaption>Time left, in your notifications</figcaption></figure></li><li><figure><div class="device"><img src="/dayspark/screens/alarm-editor.webp" width="720" height="1600" alt="DaySpark alarm editor with time, repeat, ringtone and look" loading="lazy" decoding="async"></div><figcaption>Set an alarm your way</figcaption></figure></li><li><figure><div class="device"><img src="/dayspark/screens/reminders.webp" width="720" height="1600" alt="DaySpark reminder list with filters" loading="lazy" decoding="async"></div><figcaption>Reminders that matter</figcaption></figure></li><li><figure><div class="device"><img src="/dayspark/screens/reminder-editor.webp" width="720" height="1600" alt="DaySpark reminder editor with description, date and advance notice" loading="lazy" decoding="async"></div><figcaption>Birthdays, events and tasks</figcaption></figure></li><li><figure><div class="device"><img src="/dayspark/screens/timers.webp" width="720" height="1600" alt="DaySpark timers with pause, resume and delayed start" loading="lazy" decoding="async"></div><figcaption>Several timers at once</figcaption></figure></li><li><figure><div class="device"><img src="/dayspark/screens/counters.webp" width="720" height="1600" alt="DaySpark counters with plus and minus buttons and a goal" loading="lazy" decoding="async"></div><figcaption>Counters</figcaption></figure></li><li><figure><div class="device"><img src="/dayspark/screens/looks.webp" width="720" height="1600" alt="DaySpark background and text styles for the alarm screen" loading="lazy" decoding="async"></div><figcaption>Your own look</figcaption></figure></li><li><figure><div class="device"><img src="/dayspark/screens/settings.webp" width="720" height="1600" alt="DaySpark settings for snooze, sounds, look and backup" loading="lazy" decoding="async"></div><figcaption>Settings</figcaption></figure></li><li><figure><div class="device"><img src="/dayspark/screens/setup.webp" width="720" height="1600" alt="DaySpark alarm setup checklist for permissions" loading="lazy" decoding="async"></div><figcaption>Guided alarm setup</figcaption></figure></li></ul><div class="controls"><button type="button" data-prev aria-label="Previous screenshot">←</button><button type="button" data-next aria-label="Next screenshot">→</button></div></div></section><section class="scene day" data-sky="16" data-label="4:00 PM"><div class="wrap duo">
+<div class="say"><p class="stamp"><time>4:00 PM</time></p><h2>Tea, laundry, focus</h2><p class="lead">Run several timers at once, now or later, and watch them from your lock screen. These three are running: pause one.</p><ul class="points"><li>Pause, resume or add a minute</li><li>Start one later, at the time you choose</li><li>They ring with the app closed</li></ul><a class="more" href="/dayspark/features#timers">Everything about timers</a></div>
+<div class="try"><div class="ui" data-timers><h3>Timers</h3>
+<div class="timer" data-seconds="222"><span><b>Tea</b><output>3:42</output></span><button type="button" class="pill">Pause</button><i></i></div>
+<div class="timer" data-seconds="2290"><span><b>Laundry</b><output>38:10</output></span><button type="button" class="pill">Pause</button><i></i></div>
+<div class="timer" data-seconds="1500"><span><b>Focus</b><output>25:00</output></span><button type="button" class="pill">Pause</button><i></i></div></div></div>
+</div></section>
+<section class="scene night" data-sky="18.6" data-label="6:30 PM"><div class="wrap duo">
+<div class="say"><p class="stamp"><time>6:30 PM</time></p><h2>One more glass</h2><p class="lead">Count water, push-ups, pages or prayer beads, with goals, history and streaks. Go on, tap it.</p><ul class="points"><li>Count from the lock screen, without unlocking</li><li>A widget, or a card that floats above other apps</li><li>Starts fresh daily, weekly or monthly</li></ul><a class="more" href="/dayspark/features#counters">Everything about counters</a></div>
+<div class="try"><div class="ui counter" data-counter><h3>Water</h3><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86"/><circle class="fill" cx="100" cy="100" r="86" pathLength="100" stroke-dasharray="62.5 100"/></svg>
+<output aria-live="polite"><b>5</b> of 8</output><div class="plus"><button type="button" aria-label="One less">−</button><button type="button" aria-label="One more">+</button></div><p data-streak>Three more for today’s goal</p></div></div>
+</div></section>
+<section class="scene night flip" data-sky="20.2" data-label="8:15 PM"><div class="wrap duo">
+<div class="say"><p class="stamp"><time>8:15 PM</time></p><h2>A week to find the gift</h2><p class="lead">Reminders carry a title, a reason and notice in advance, so you hear about it while you can still do something.</p><ul class="points"><li>Birthdays that show the age</li><li>Ring loudly, or arrive quietly</li><li>Share text from another app to start one</li></ul><a class="more" href="/dayspark/features#reminders">Everything about reminders</a></div>
+<div class="try"><div class="ui"><div class="bday"><span aria-hidden="true">🎂</span><div><b>Mum’s birthday</b><small>In 7 days. Turns 60</small></div></div><p class="why">Book the table at her favourite place. Order the cake by Tuesday.</p>
+<div class="say-it"><label for="natural">Type it as you say it</label><input id="natural" type="text" value="dentist next Friday at 5" autocomplete="off" maxlength="60"><p data-parsed>Friday at 5:00 PM</p></div></div></div>
+</div></section>
+<section class="scene night flip" data-sky="22.5" data-label="10:30 PM"><div class="wrap duo">
+<div class="say"><p class="stamp"><time>10:30 PM</time></p><h2>Choose what you wake up to</h2><p class="lead">Pick a palette, a picture or your own photo, then colour the lettering and let it shimmer.</p><ul class="points"><li>19 soft palettes and 20 pictures</li><li>Nine ringtones, five of them soft</li><li>Dark and light themes</li></ul><a class="more" href="/dayspark/features#looks">Everything about your look</a></div>
+<div class="try"><div class="look" data-look style="background-image:url(/dayspark/img/sunrise.webp)"><small>Wake up</small><b data-clock-small>6:30</b><span>Snooze</span><span>Dismiss</span></div>
+<div class="swatches" role="group" aria-label="Background"><button type="button" aria-pressed="true" data-bg="sunrise" aria-label="Sunrise"></button><button type="button" aria-pressed="false" data-bg="ocean-sunset" aria-label="Ocean sunset"></button><button type="button" aria-pressed="false" data-bg="fireworks" aria-label="Fireworks"></button><button type="button" aria-pressed="false" data-bg="aqua-mist" aria-label="Aqua mist"></button><button type="button" aria-pressed="false" data-bg="pastel-bloom" aria-label="Pastel bloom"></button></div></div>
+</div></section>
+<section class="scene night" data-sky="4.9"><div class="wrap center">
+<h2>And while you sleep, nothing leaves your phone</h2>
+<p class="lead">There is no account, no analytics and no tracking. Your alarms, reminders and calendar are read and kept on your device.</p>
+<div class="trio"><div><h3>Quiet on battery</h3><p>Android keeps the alarm times, so DaySpark does not have to run while it waits.</p></div><div><h3>No ads</h3><p>Nothing to watch before you can set an alarm.</p></div><div><h3>Works offline</h3><p>Alarms, reminders, timers and counters need no connection.</p></div></div>
+</div></section>
+<section class="sheet"><div class="wrap">
+<h2>Simple first, more when you need it</h2><p class="lead">Alarms, reminders and counters sit in the bottom bar. Timers, calendar alarms and the timeline wait under More. Here is which to use when.</p>
+<div class="scroll-x" tabindex="0" role="region" aria-label="Which tool to use"><table><thead><tr><th scope="col">Tool</th><th scope="col">Best for</th><th scope="col">Rings</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row">Alarm</th><td>A time you must not miss</td><td>Loud, until you answer</td><td>Wake up at 6:30 on weekdays</td></tr><tr><th scope="row">Reminder</th><td>Something to remember</td><td>Loud or quiet, with notice ahead</td><td>Mum’s birthday, a week before</td></tr><tr><th scope="row">Timer</th><td>How long something takes</td><td>At zero, with a live countdown</td><td>Tea in 4 minutes</td></tr><tr><th scope="row">Calendar alarm</th><td>Events you already have</td><td>Before the start or the end</td><td>10 minutes before a call</td></tr><tr><th scope="row">Counter</th><td>How many you have done</td><td>Never, just + and −</td><td>8 glasses of water a day</td></tr></tbody></table></div>
+<h2>Questions, answered</h2><div class="faq"><details><summary>What does it cost?</summary><p>It is free, with no ads and no in-app purchases.</p></details><details><summary>Will it ring if my phone is on silent?</summary><p>Yes. DaySpark uses the alarm volume, which is separate from the ringer. Check that the alarm volume itself is turned up.</p></details><details><summary>How is an alarm different from a reminder?</summary><p>An alarm is about a time. A reminder is about something: it has a title, a description and a type, and can warn you days ahead. Loud reminders ring like alarms; quiet ones show a notification.</p></details><details><summary>Can I get an alarm before my calendar events?</summary><p>Yes. Turn on calendar alarms and DaySpark rings on time or ahead of each event, measured from its start or its end. Ring for all events or only those you pick.</p></details><details><summary>Is my data private?</summary><p>Your data stays on your phone. There is no account, no analytics and no tracking. Calendar access is optional, and events are read on the phone and go nowhere else.</p></details><details><summary>Does it drain the battery?</summary><p>It is built not to. Android keeps the alarm times, so DaySpark does not have to run while it waits.</p></details></div><p><a class="btn" href="/dayspark/faq">Read all 35 answers</a></p>
+</div></section>
+<section class="scene night end" id="get" data-sky="6.3"><div class="wrap center">
+<h2>Tomorrow is already on its way</h2>
+<p class="lead">DaySpark is in closed testing and is coming to Google Play.</p>
+<p><span class="btn big">Coming soon to Google Play</span></p>
+<p class="micro">Free. No ads. No sign-up. Works offline.</p>
+</div></section>
+</main>
+<footer><div class="wrap cols">
+<div><img src="/dayspark/img/dayspark-wordmark-white.svg" width="164" height="40" alt="DaySpark"><p>Alarms, reminders, timers and counters for your whole day, on Android.</p></div>
+<div><h2>Explore</h2><a href="/dayspark">Home</a><a href="/dayspark/features">Features</a><a href="/dayspark/faq">FAQ</a></div>
+<div><h2>Features</h2><a href="/dayspark/features#alarms">Alarms</a><a href="/dayspark/features#reminders">Reminders</a><a href="/dayspark/features#calendar">Calendar alarms</a><a href="/dayspark/features#timers">Timers</a><a href="/dayspark/features#counters">Counters</a><a href="/dayspark/features#looks">Your look</a><a href="/dayspark/features#everywhere">Within reach</a></div>
+<div><h2>Questions</h2><a href="/dayspark/faq#about">About DaySpark</a><a href="/dayspark/faq#ringing">Ringing and silent mode</a><a href="/dayspark/faq#alarms">Alarms and snooze</a><a href="/dayspark/faq#reminders">Reminders and calendar</a><a href="/dayspark/faq#timers">Timers and counters</a><a href="/dayspark/faq#privacy">Privacy, battery and backup</a></div>
+</div>
+<div class="wrap maker">
+<a class="vp" href="https://vpinformatics.in/?ref=dayspark" target="_blank" rel="noopener"><img src="/dayspark/img/vp-informatics.webp" width="190" height="40" alt="VP Informatics" loading="lazy"></a>
+<p>DaySpark is made by <a href="https://vpinformatics.in/?ref=dayspark" target="_blank" rel="noopener">VP Informatics</a>.</p>
+<p class="mail">Questions or feedback? <a href="mailto:vpinformatics365@gmail.com?subject=DaySpark">vpinformatics365@gmail.com</a></p>
+</div>
+<p class="wrap copy">© 2026 VP Informatics. Android, Google Play and Google Assistant are trademarks of Google LLC.</p></footer>
+<script src="/dayspark/vendor/gsap.min.js" defer></script>
+<script src="/dayspark/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/dayspark/site.js" defer></script>
+</body>
+</html>

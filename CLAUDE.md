@@ -20,6 +20,7 @@ This is a **Next.js 14 (App Router) + React 18 + Tailwind CSS** project. There i
 - `/` (`app/page.jsx`) — renders `components/App.jsx`: nav, hero, all homepage content sections, portfolio summary cards, FAQ, and the contact form. Also emits `ProfessionalService` + `FAQPage` JSON-LD.
 - `/case-studies` (`app/case-studies/page.jsx`) — index of all four case studies, links to each detail route. Emits `BreadcrumbList` JSON-LD.
 - `/case-studies/[slug]` (`app/case-studies/[slug]/page.jsx`) — one statically generated page per case study (`generateStaticParams`), each with its own `generateMetadata` (title/description/canonical/OG) and `BreadcrumbList` JSON-LD. Renders `components/CaseStudyArticle.jsx` with data from `getCaseStudy(slug)`.
+- `/dayspark`, `/dayspark/features`, `/dayspark/faq` — the DaySpark app's own pages. Plain HTML in `public/dayspark/`, mapped by `rewrites()` in `next.config.mjs` and listed in `app/sitemap.js`. Don't edit them here: they are built in the `vpi-alarm` repo with `python website/build.py <this repo>/public/dayspark`.
 
 The homepage only shows short summary blurbs for each case study (`portfolioSummary` in `components/siteData.js`) linking out to its dedicated route — the full case-study detail (problem/risk/solution/before-after/outcomes) lives **only** on `/case-studies/{slug}`, not duplicated on the homepage, to avoid duplicate-content SEO issues and to give each industry vertical its own indexable/shareable URL.
 
