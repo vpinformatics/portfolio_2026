@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import SiteHeader from '../../../components/SiteHeader';
 import SiteFooter from '../../../components/SiteFooter';
 import CaseStudyArticle from '../../../components/CaseStudyArticle';
-import { caseStudies, getCaseStudy, siteUrl } from '../../../components/siteData';
+import { caseStudies, getCaseStudy, siteUrl, socialImages } from '../../../components/siteData';
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.id }));
@@ -12,9 +12,9 @@ export function generateMetadata({ params }) {
   const project = getCaseStudy(params.slug);
   if (!project) return {};
 
-  const title = `${project.title} — Case Study`;
+  const title = project.metaTitle || `${project.title} — Case Study`;
   const socialTitle = `${title} | VP Informatics`;
-  const description = `${project.outcome}. ${project.intro}`;
+  const description = project.metaDescription || `${project.outcome}. ${project.intro}`;
   const url = `${siteUrl}/case-studies/${project.id}`;
 
   return {
@@ -26,11 +26,13 @@ export function generateMetadata({ params }) {
       url,
       title: socialTitle,
       description,
+      images: socialImages,
     },
     twitter: {
       card: 'summary_large_image',
       title: socialTitle,
       description,
+      images: socialImages,
     },
   };
 }

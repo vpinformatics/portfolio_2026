@@ -1,18 +1,18 @@
 import SiteHeader from '../../components/SiteHeader';
 import SiteFooter from '../../components/SiteFooter';
 import SvgIcon from '../../components/SvgIcon';
-import { portfolioSummary, siteUrl } from '../../components/siteData';
+import { portfolioSummary, siteUrl, socialImages } from '../../components/siteData';
 
 const title = 'Case Studies';
 const socialTitle = `${title} | VP Informatics`;
-const description = 'Manufacturing software case studies: printing & packaging, PCB/electronics, textile/embroidery job work, and industrial IoT machine efficiency — problem, solution, and measured outcomes.';
+const description = 'Case studies in printing and packaging, PCB, textile, industrial IoT, and corporate gifting: the problem, what we built, and the outcome.';
 
 export const metadata = {
   title,
   description,
   alternates: { canonical: '/case-studies' },
-  openGraph: { type: 'website', url: `${siteUrl}/case-studies`, title: socialTitle, description },
-  twitter: { card: 'summary_large_image', title: socialTitle, description },
+  openGraph: { type: 'website', url: `${siteUrl}/case-studies`, title: socialTitle, description, images: socialImages },
+  twitter: { card: 'summary_large_image', title: socialTitle, description, images: socialImages },
 };
 
 export default function CaseStudiesIndexPage() {
@@ -43,7 +43,7 @@ export default function CaseStudiesIndexPage() {
           <div className="max-w-3xl mb-16">
             <span className="text-red-600 font-extrabold text-xs uppercase tracking-[0.22em] mb-3 block">Portfolio / Case Studies</span>
             <h1 className="text-3xl md:text-5xl font-black text-slate-950 mb-5">Industry → Problem → Outcome.</h1>
-            <p className="text-slate-600 text-base md:text-lg font-medium">Project pages are organized around real manufacturing workflows, operational risk, system solution, before/after flow, and measurable business value.</p>
+            <p className="text-slate-600 text-base md:text-lg font-medium">Project pages are organized around real business workflows, operational risk, system solution, before/after flow, and measurable business value.</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">

@@ -2,6 +2,9 @@ export const siteUrl = 'https://vpinformatics.in';
 
 export const logoUrl = `${siteUrl}/VPInformatics-logo.png`;
 
+// A page that sets its own `openGraph` or `twitter` loses the image Next adds from app/opengraph-image.png, so pass this one.
+export const socialImages = [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: 'VP Informatics' }];
+
 export const orgData = {
   name: 'VP Informatics',
   legalName: 'VP Informatics',
@@ -18,6 +21,13 @@ export const navLinks = [
   ['/products', 'Products'],
   ['/#process', 'Process'],
   ['/#decision', 'Decision Framework'],
+];
+
+// Footer only: pages that are not in the main navigation.
+export const exploreLinks = [
+  ['/custom-software-solutions', 'Custom Software Solutions'],
+  ['/technical-overview', 'Technical Overview'],
+  ['/dayspark', 'DaySpark Android App'],
 ];
 
 export const faqData = [
@@ -40,7 +50,8 @@ export const portfolioSummary = [
   { id: 'printing-packaging', industry: 'Printing & Packaging', headline: 'End-to-end CRM to production, dispatch, and invoicing', outcome: 'Order-to-invoice visibility', items: [['CRM & Order Capture', 'Cleaner sales-to-production handoff'], ['Production Management', 'Planning, job cards, and status tracking'], ['Dispatch & Invoicing', 'Audit-ready shipment and billing flow']] },
   { id: 'pcb-electronics', industry: 'PCB / Electronics Manufacturing', headline: 'B2C order portal connected to admin production management', outcome: 'Portal-to-production control', items: [['B2C Order Intake', 'Customer orders captured digitally'], ['Admin Production Portal', 'Work allocation and stage tracking'], ['Quality & Traceability', 'Better visibility across batches and jobs']] },
   { id: 'textile-embroidery', industry: 'Textile / Embroidery / Job Work', headline: 'Complex cloth, yarn, pieces, manufacturing, and rate calculation', outcome: 'Consistent costing with less waste', items: [['Requirement Calculation', 'Color-wise cloth, yarn, and piece logic'], ['Rate & Job Work Engine', 'Repeatable pricing and production rules'], ['Waste Reduction Logic', 'Planning designed for least wastage']] },
-  { id: 'iot-embroidery', industry: 'Industrial IoT / Embroidery Machine Efficiency', headline: 'Machine efficiency visibility with thread-break and needle/head fault detection', outcome: 'Real-time machine fault visibility', items: [['Thread Break Detection', 'Identify stoppage reason faster'], ['Needle & Head Tracking', 'Know where the break happened'], ['Machine Efficiency Dashboard', 'Track utilization, downtime, and fault patterns']] }
+  { id: 'iot-embroidery', industry: 'Industrial IoT / Embroidery Machine Efficiency', headline: 'Machine efficiency visibility with thread-break and needle/head fault detection', outcome: 'Real-time machine fault visibility', items: [['Thread Break Detection', 'Identify stoppage reason faster'], ['Needle & Head Tracking', 'Know where the break happened'], ['Machine Efficiency Dashboard', 'Track utilization, downtime, and fault patterns']] },
+  { id: 'giftism', industry: 'Giftism / Corporate Gifting', headline: 'Online gift catalogue with bulk quote requests and an admin console', outcome: 'Catalogue-to-quote website', items: [['Product Catalogue', 'Browse by category, collection, and occasion'], ['Quote List', 'Buyers request bulk quotes instead of paying online'], ['Admin Console', 'Products, pages, quotes, and SEO in one place']] }
 ];
 
 export const caseStudies = [
@@ -99,8 +110,45 @@ export const caseStudies = [
     after: ['Machine event captured', 'Thread break detected', 'Needle/head identified', 'Supervisor sees fault location', 'Efficiency data available in dashboard'],
     outcomes: ['Faster fault identification', 'Better embroidery machine utilization visibility', 'Reduced investigation time', 'Improved supervisor response', 'Data-driven efficiency improvement'],
     relevant: ['Thread breaks reduce output but are hard to track', 'You need needle/head-level visibility', 'Machine efficiency is reviewed late or manually', 'Supervisors need faster fault information']
+  },
+  // Facts below come from the public Giftism site. Do not add sales or traffic results without the client's figures.
+  // The client's admin console is described here, but its address is never published.
+  {
+    id: 'giftism',
+    label: 'Corporate Gifting / Website & Catalogue',
+    title: 'Giftism: Corporate Gifting Catalogue With Quote Requests',
+    metaTitle: 'Giftism Website Case Study',
+    metaDescription: 'How VP Informatics built Giftism, a corporate gifting website with a filterable catalogue, bulk quote requests, and an admin console.',
+    outcome: 'Buyers Choose Products And Ask For A Quote In One Visit',
+    intro: 'Giftism is a corporate gifting company in Ahmedabad that brands and delivers gift sets, desktop accessories, trophies, and awards for businesses across India. We built its website: a product catalogue for buyers and an admin console for the team.',
+    clientUrl: 'https://giftism.vpinformatics.in/',
+    clientName: 'Giftism',
+    headings: {
+      problem: 'What The Website Had To Solve',
+      risk: 'Why It Matters In Corporate Gifting',
+      before: 'What A Buyer Does',
+      after: 'What The Team Does',
+      outcomes: 'What Is Live Today',
+    },
+    cta: {
+      title: 'Need a catalogue that brings in enquiries?',
+      text: 'Tell us what you sell and how customers order today. We will suggest a website that fits.',
+      label: 'Discuss Your Website',
+      href: '/custom-software-solutions#contact',
+    },
+    problem: ['Corporate gifts are ordered in bulk and branded, so a normal shopping cart does not fit.', 'Buyers search in different ways: by product type, by collection, or by occasion such as Diwali or employee joining.', 'The team needs to change products and pages without calling a developer.'],
+    risk: ['If minimum order quantities are not clear, enquiries arrive that cannot be served.', 'If the request form is vague, the sales team has to call back just to understand the need.', 'If updates are slow, festive products reach the website after the season has started.'],
+    solution: ['Product catalogue with category, collection, and occasion filters', 'Minimum order quantity shown on every product', 'Quote list, so one request can cover several products', 'Quote form with occasion, budget per piece, and requirements', 'Admin console for catalogue, page content, quote requests, and search settings', 'Backups and an activity log for the admin team'],
+    before: ['Finds products by category or occasion', 'Checks the minimum order quantity', 'Adds products to the quote list', 'Shares occasion, budget, and requirements', 'Sends one quote request'],
+    after: ['Adds and groups products', 'Updates pages for each season', 'Receives quote requests in the console', 'Replies with the details already in hand', 'Edits search titles and descriptions'],
+    outcomes: ['Filterable product catalogue', 'Multi-product quote requests', 'Pages for occasions and festivals', 'Self-managed content', 'Search settings the team controls'],
+    relevant: ['You sell in bulk or by quotation, not by online payment', 'Your catalogue lives in a PDF or on WhatsApp', 'Enquiries arrive without quantity, budget, or occasion', 'You depend on a developer for every website change']
   }
 ];
+
+// Real client quotes only, published with the client's permission. While this is empty, the testimonials
+// section shows project results instead. Shape: { quote, name, role, company, caseStudy: 'giftism' }
+export const testimonials = [];
 
 export function getCaseStudy(slug) {
   return caseStudies.find((c) => c.id === slug);

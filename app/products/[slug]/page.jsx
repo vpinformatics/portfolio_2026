@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import SiteHeader from '../../../components/SiteHeader';
 import SiteFooter from '../../../components/SiteFooter';
 import ProductArticle from '../../../components/ProductArticle';
-import { products, getProduct, siteUrl } from '../../../components/siteData';
+import { products, getProduct, siteUrl, socialImages } from '../../../components/siteData';
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.id }));
@@ -26,11 +26,13 @@ export function generateMetadata({ params }) {
       url,
       title: socialTitle,
       description,
+      images: socialImages,
     },
     twitter: {
       card: 'summary_large_image',
       title: socialTitle,
       description,
+      images: socialImages,
     },
   };
 }

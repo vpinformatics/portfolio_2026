@@ -18,7 +18,9 @@ This is a **Next.js 14 (App Router) + React 18 + Tailwind CSS** project. There i
 ### Routes
 
 - `/` (`app/page.jsx`) — renders `components/App.jsx`: nav, hero, all homepage content sections, portfolio summary cards, FAQ, and the contact form. Also emits `ProfessionalService` + `FAQPage` JSON-LD.
-- `/case-studies` (`app/case-studies/page.jsx`) — index of all four case studies, links to each detail route. Emits `BreadcrumbList` JSON-LD.
+- `/custom-software-solutions` (`app/custom-software-solutions/page.jsx`) — the improved home page, live at its own URL (linked from the footer) until it replaces `/`. Renders `components/NewHome.jsx`; emits `Service` + `FAQPage` JSON-LD. Its reasoning and the steps to switch it over are in `docs/website-analysis.md`.
+- `/technical-overview` (`app/technical-overview/page.jsx`) — the technology we work with. Only list technologies and safeguards that a real project uses.
+- `/case-studies` (`app/case-studies/page.jsx`) — index of all case studies, links to each detail route. Emits `BreadcrumbList` JSON-LD.
 - `/case-studies/[slug]` (`app/case-studies/[slug]/page.jsx`) — one statically generated page per case study (`generateStaticParams`), each with its own `generateMetadata` (title/description/canonical/OG) and `BreadcrumbList` JSON-LD. Renders `components/CaseStudyArticle.jsx` with data from `getCaseStudy(slug)`.
 - `/dayspark`, `/dayspark/features`, `/dayspark/faq` — the DaySpark app's own pages. Plain HTML in `public/dayspark/`, mapped by `rewrites()` in `next.config.mjs` and listed in `app/sitemap.js`. Don't edit them here: they are built in the `vpi-alarm` repo with `python website/build.py <this repo>/public/dayspark`.
 
@@ -32,6 +34,8 @@ The homepage only shows short summary blurbs for each case study (`portfolioSumm
 - `components/SiteFooter.jsx` — footer, shared the same way (server-safe, no state).
 - `components/CaseStudyArticle.jsx` — the full case-study article markup (problem/risk/solution/before-after/outcomes/relevant/CTA), parameterized by a `project` object; used only by `/case-studies/[slug]`.
 - `components/App.jsx` — homepage-only content (hero, outcomes marquee, business-continuity section, ERP-gap CTA, before/after, solution cards, portfolio summary, process, decision framework/FAQ, contact form). `'use client'`.
+- `components/NewHome.jsx` — the improved home page. A server component that puts together the sections in `components/home/`: `Untangle` (the opening thread, a range input), `Portfolio` (five projects, each in the material of its trade, with `Carton`, `MachineHeads`, and `Screens`), `Proof` (results and account book), `Offer` (process and products). `home.module.css` holds the red thread, colours, and type, and is also used by `/technical-overview`; `font.js` loads Anek Latin. Each project section keeps its own colours in dark mode. Nothing may keep moving on its own. `ContactForm.jsx` is the letter-style form (same webhook as the homepage form, no forced WhatsApp redirect).
+- `components/Testimonials.jsx` — shows `testimonials` from `siteData.js`, and nothing while there are none. Only real quotes, published with permission.
 - `components/SvgIcon.jsx` — inline icon set (no icon library).
 - `components/VPLogo.jsx` — logo `<img>` (Google Drive–hosted) with a text-based fallback on load error.
 - `components/AnimatedSection.jsx` — `IntersectionObserver`-based scroll-reveal wrapper (`opacity-0 translate-y-10` → `opacity-100 translate-y-0`).
@@ -65,4 +69,7 @@ The form (`handleSubmit` in `components/App.jsx`) POSTs to an external automatio
 - `app/layout.jsx` conditionally adds `metadata.verification.google` from `process.env.GOOGLE_SITE_VERIFICATION` — omitted from `<head>` entirely if the env var is unset, so it's safe to leave unconfigured until a GSC property exists.
 - `components/Analytics.jsx` conditionally loads GA4's `gtag.js` via `next/script` from `process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID`; renders `null` if unset. Mounted once in `app/layout.jsx`.
 - The hero (`components/App.jsx`) uses a fixed initial `activeHero` index (not `Math.random()`) specifically to avoid an SSR/client hydration mismatch — random initial state means the server-rendered `<h1>` (what search engines and social crawlers see) would differ from the client-rendered one on every load.
-- Adding a new case study: add an entry to `caseStudies` in `components/siteData.js` (and to `portfolioSummary` for the homepage card) — the `/case-studies/[slug]` route, its metadata, breadcrumb JSON-LD, and `sitemap.xml` entry are all derived from that array automatically.
+- Adding a new case study: add an entry to `caseStudies` in `components/siteData.js` (and to `portfolioSummary` for the homepage card) — the `/case-studies/[slug]` route, its metadata, breadcrumb JSON-LD, and `sitemap.xml` entry are all derived from that array automatically. Optional fields: `metaTitle`, `metaDescription`, `clientUrl`, `clientName`, and `headings` / `cta` overrides (see the `giftism` entry).
+- A page that sets its own `openGraph` or `twitter` must pass `images: socialImages` (from `siteData.js`), otherwise its shared links have no preview image.
+- Never link to the Giftism admin sign-in page or write its address in this public repository.
+- Footer-only links live in `exploreLinks` in `siteData.js`. `SiteHeader` takes optional `links`, `cta`, and `plain` (sentence case) props for a page with its own sections.
