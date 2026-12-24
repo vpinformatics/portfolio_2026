@@ -9,6 +9,12 @@ export default function sitemap() {
       changeFrequency: 'weekly',
       priority: 1,
     },
+    ...['/custom-software-solutions', '/technical-overview'].map((page) => ({
+      url: `${siteUrl}${page}`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    })),
     {
       url: `${siteUrl}/case-studies`,
       lastModified: now,

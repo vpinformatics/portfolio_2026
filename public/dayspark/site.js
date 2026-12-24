@@ -42,8 +42,38 @@
     const [a, ca] = SKY[i - 1];
     const [b, cb] = SKY[i];
     const t = (h - a) / (b - a);
-    return ca.map((c, k) => `rgb(${c.map((v, n) => Math.round(v + (cb[k][n] - v) * t)).join()})`);
+    return ca.map((c, k) => mix(c, cb[k], t));
   };
+  const mix = (a, b, t) => a.map((v, n) => v + (b[n] - v) * t);
+  const dim = (c, t) => c.map((v) => v * t);
+  const rgb = (c, alpha = 1) => `rgba(${c.map(Math.round).join()},${alpha})`;
+
+  // ------------------------------------------------------------ the season
+
+  // Daylight colours of the hills and trees, how strongly they show, and what is in the air.
+  const PLAIN = { haze: [214, 226, 238], grey: 0, crown: 1, snow: 0, petals: 0, heat: 0, rain: 0, leaves: 0 };
+  const SEASONS = {
+    winter: { ...PLAIN, far: [214, 228, 240], near: [240, 246, 250], tree: [226, 237, 245], hills: 0.92, grey: 0.25, crown: 0.62, snow: 1 },
+    spring: { ...PLAIN, far: [150, 212, 156], near: [92, 184, 108], tree: [248, 170, 198], hills: 0.7, petals: 1 },
+    summer: { ...PLAIN, far: [206, 200, 110], near: [126, 172, 66], tree: [54, 132, 68], hills: 0.7, heat: 1 },
+    monsoon: { ...PLAIN, far: [78, 164, 122], near: [18, 124, 86], tree: [16, 106, 74], hills: 0.6, haze: [150, 168, 182], grey: 0.55, rain: 1 },
+    autumn: { ...PLAIN, far: [228, 174, 98], near: [194, 118, 56], tree: [224, 110, 42], hills: 0.8, leaves: 1 },
+  };
+  // January to December, as they come in India, where DaySpark is made.
+  const MONTHS = 'winter spring spring summer summer monsoon monsoon monsoon monsoon autumn autumn winter'.split(' ');
+  const remembered = () => {
+    try {
+      return sessionStorage.getItem('season');
+    } catch {
+      return null;
+    }
+  };
+  let season = SEASONS[remembered()] ? remembered() : MONTHS[new Date().getMonth()];
+  const air = { ...SEASONS[season] };
+  /** Moves the page a little closer to the chosen season. */
+  function drift(t) {
+    for (const [k, v] of Object.entries(SEASONS[season])) air[k] = Array.isArray(v) ? mix(air[k], v, t) : air[k] + (v - air[k]) * t;
+  }
 
   const canvas = $('#sky');
   const g = canvas.getContext('2d');
@@ -54,6 +84,8 @@
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const stars = Array.from({ length: 130 }, () => ({ x: rnd(), y: rnd() * 0.75, r: 0.5 + rnd() * 1.3, p: rnd() * 6 }));
   const clouds = Array.from({ length: 6 }, (_, i) => ({ x: rnd(), y: 0.1 + rnd() * 0.42, s: 0.6 + rnd() * 0.9, v: 0.004 + rnd() * 0.006, i }));
+  // Snow, petals, leaves, rain and fireflies share these.
+  const bits = Array.from({ length: 120 }, () => ({ x: rnd(), y: rnd(), r: rnd(), v: rnd(), p: rnd() * 6 }));
   const shooting = { t: -1, x: 0, y: 0 };
   const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
 
@@ -90,20 +122,134 @@
     g.fillRect(x - r, y - r, r * 2, r * 2);
   }
 
+  function rise(x, base, size, phase) {
+    const u = x / Math.max(W, 900) + phase;
+    return H * base - (Math.sin(u * 4.2) * 0.6 + Math.sin(u * 9.1 + 1) * 0.25) * size;
+  }
   function hill(base, size, phase, colour) {
     g.beginPath();
     g.moveTo(0, H);
-    for (let x = 0; x <= W + 20; x += 20) {
-      const u = x / Math.max(W, 900) + phase;
-      g.lineTo(x, H * base - (Math.sin(u * 4.2) * 0.6 + Math.sin(u * 9.1 + 1) * 0.25) * size);
-    }
+    for (let x = 0; x <= W + 20; x += 20) g.lineTo(x, rise(x, base, size, phase));
     g.lineTo(W, H);
     g.fillStyle = colour;
     g.fill();
   }
 
+  /** Trees stand near the edges, clear of the words. */
+  function tree(x, y, size, light, s, k) {
+    const sway = Math.sin(s * 0.8 + k * 2) * size * 0.02 * (1 + air.rain * 2);
+    g.strokeStyle = rgb(dim([92, 66, 50], light));
+    g.lineCap = 'round';
+    const limb = (x1, y1, x2, y2, w) => {
+      g.lineWidth = size * w;
+      g.beginPath();
+      g.moveTo(x + x1 * size, y - y1 * size);
+      g.lineTo(x + x2 * size + sway, y - y2 * size);
+      g.stroke();
+    };
+    limb(0, -0.2, 0, 0.75, 0.09);
+    limb(0, 0.45, -0.32, 0.9, 0.05);
+    limb(0, 0.5, 0.34, 0.95, 0.05);
+    limb(0, 0.7, 0.04, 1.2, 0.05);
+    const leaf = dim(air.tree, light);
+    for (const [cx, cy, r, shade] of [[-0.34, 0.86, 0.3, 0.86], [0.36, 0.9, 0.3, 0.86], [0, 0.84, 0.32, 0.92], [-0.18, 1.18, 0.3, 1], [0.2, 1.2, 0.28, 1], [0.02, 1.42, 0.22, 1.06]]) {
+      g.fillStyle = rgb(leaf.map((v) => Math.min(255, v * shade)));
+      g.beginPath();
+      g.arc(x + cx * size + sway * 1.6, y - cy * size, r * size * air.crown, 0, 7);
+      g.fill();
+    }
+  }
+
+  /** Where a falling thing is: it comes in at the top again once it has left at the bottom. */
+  function fall(k, s, speed, sway, wind) {
+    const x = (((k.x + s * wind * (0.5 + k.v) + Math.sin(s * 0.7 + k.p) * sway) % 1) + 1) % 1;
+    return [(x * 1.1 - 0.05) * W, (((k.y + s * speed * (0.5 + k.v)) % 1) * 1.1 - 0.05) * H];
+  }
+
+  function weather(s, light, night, day) {
+    const many = W < 700 ? 0.55 : 1;
+    const some = (n, show, each) => {
+      if (show < 0.02) return;
+      bits.slice(0, Math.round(n * many)).forEach((k, i) => {
+        g.globalAlpha = show;
+        each(k, i);
+      });
+    };
+    some(120, air.snow * 0.88, (k) => {
+      const [x, y] = fall(k, s, 0.05, 0.02, 0.006);
+      g.fillStyle = '#fff';
+      g.beginPath();
+      g.arc(x, y, 1.1 + k.r * 2.7, 0, 7);
+      g.fill();
+    });
+    const flutter = (k, s2, size, colour) => {
+      const [x, y] = fall(k, s, s2, 0.03, 0.022);
+      const turn = s * (0.5 + k.v) + k.p;
+      const w = size * (0.35 + 0.65 * Math.abs(Math.cos(turn * 1.3)));
+      g.save();
+      g.translate(x, y);
+      g.rotate(turn);
+      g.fillStyle = colour;
+      g.beginPath();
+      g.moveTo(0, -size);
+      g.quadraticCurveTo(w, 0, 0, size);
+      g.quadraticCurveTo(-w, 0, 0, -size);
+      g.fill();
+      g.restore();
+    };
+    const lit = 0.55 + 0.45 * light;
+    some(54, air.petals * 0.95, (k, i) => flutter(k, 0.04, 6 + k.r * 5, rgb(dim(i % 3 ? [250, 168, 198] : [255, 214, 226], lit))));
+    some(34, air.leaves * 0.95, (k, i) => flutter(k, 0.05, 8 + k.r * 7, rgb(dim([[226, 112, 40], [240, 170, 60], [176, 70, 40]][i % 3], lit))));
+    if (air.rain > 0.02) {
+      g.globalAlpha = air.rain * 0.7;
+      g.strokeStyle = '#fff';
+      g.lineWidth = 1.5;
+      g.beginPath();
+      for (const k of bits.slice(0, Math.round(120 * many))) {
+        const [x, y] = fall(k, s, 0.95, 0, -0.03);
+        const long = 14 + k.r * 18;
+        g.moveTo(x, y);
+        g.lineTo(x - long * 0.16, y + long);
+      }
+      g.stroke();
+    }
+    // Summer: birds by day, fireflies by night.
+    if (air.heat * day > 0.02) {
+      g.globalAlpha = air.heat * day * 0.7;
+      g.strokeStyle = '#10261d';
+      g.lineWidth = 2;
+      for (const [i, k] of bits.slice(0, 5).entries()) {
+        const x = (((k.x * 0.2 + i * 0.035 + s * 0.012) % 1.2) - 0.1) * W;
+        const y = H * (0.2 + (i % 3) * 0.035) + Math.sin(s + k.p) * 6;
+        const flap = 5 + Math.sin(s * 5 + k.p) * 4;
+        g.beginPath();
+        g.moveTo(x - 11, y - flap);
+        g.quadraticCurveTo(x - 4, y - 3, x, y);
+        g.quadraticCurveTo(x + 4, y - 3, x + 11, y - flap);
+        g.stroke();
+      }
+    }
+    some(30, air.heat * night, (k) => {
+      const x = (k.x + Math.sin(s * 0.25 + k.p) * 0.03) * W;
+      const y = H * (0.68 + k.y * 0.28) + Math.sin(s * 0.6 + k.p) * 14;
+      const on = Math.max(0, Math.sin(s * (0.7 + k.v) + k.p));
+      glow(x, y, 16, '255,214,110', on * 0.7);
+      g.fillStyle = `rgba(255,232,160,${on})`;
+      g.beginPath();
+      g.arc(x, y, 1.8, 0, 7);
+      g.fill();
+    });
+    g.globalAlpha = 1;
+  }
+
   function draw(h, s) {
-    const [top, mid, low, near, far] = colours(h);
+    const seen = colours(h);
+    // How much light there is, so the season's colours go dark with everything else.
+    const bright = clamp(seen[1][1] / 235, 0, 1);
+    const light = 0.13 + 0.87 * clamp((seen[3][1] - 26) / 134, 0, 1);
+    const [top, mid, low] = seen.slice(0, 3).map((c) => rgb(mix(c, dim(air.haze, bright), air.grey)));
+    const near = rgb(mix(seen[3], dim(air.near, light), air.hills));
+    const far = rgb(mix(seen[4], dim(air.far, light), air.hills));
     const f = g.createLinearGradient(0, 0, 0, H);
     f.addColorStop(0, top);
     f.addColorStop(0.62, mid);
@@ -118,7 +264,7 @@
 
     if (night > 0) {
       for (const k of stars) {
-        g.globalAlpha = night * (0.45 + 0.5 * Math.sin(s * 1.3 + k.p) ** 2);
+        g.globalAlpha = night * (1 - air.rain * 0.75) * (0.45 + 0.5 * Math.sin(s * 1.3 + k.p) ** 2);
         g.fillStyle = '#fff';
         g.beginPath();
         g.arc(k.x * W + px * k.r * 0.6, k.y * H + py * k.r * 0.6, k.r, 0, 7);
@@ -145,13 +291,13 @@
     }
 
     // On a narrow screen the words fill the width, so the sun and moon are fainter behind them.
-    const faint = W < 960 ? 0.42 : 1;
+    const faint = (W < 960 ? 0.42 : 1) * (1 - air.rain * 0.7);
     // The sun is the spark from the logo. It rises at six and sets at seven.
     const a = ((h - 5.7) / 13.4) * Math.PI;
     if (a > -0.2 && a < Math.PI + 0.2) {
       const x = W / 2 - Math.cos(a) * W * 0.44 + px;
       const y = H * 0.86 - Math.sin(a) * H * 0.5 + py;
-      const r = clamp(Math.min(W, H) * 0.075, 34, 76);
+      const r = clamp(Math.min(W, H) * 0.075, 34, 76) * (1 + air.heat * 0.18);
       g.globalAlpha = faint;
       glow(x, y, r * 7, '255,190,70', 0.5);
       for (let i = 0; i < 3; i++) {
@@ -185,13 +331,14 @@
       g.globalAlpha = 1;
     }
 
-    if (day > 0) {
-      g.fillStyle = '#fff';
+    const cloudy = Math.max(day * 0.6, air.rain * 0.72);
+    if (cloudy > 0.01) {
+      g.fillStyle = rgb(mix([255, 255, 255], dim([128, 144, 160], 0.2 + 0.8 * bright), air.rain));
       for (const c of clouds) {
         const x = (((c.x + s * c.v) % 1.3) - 0.15) * W + px * c.s;
         const y = c.y * H + py * c.s;
-        const u = 34 * c.s * (W < 700 ? 0.7 : 1);
-        g.globalAlpha = day * 0.6;
+        const u = 34 * c.s * (W < 700 ? 0.7 : 1) * (1 + air.rain * 0.8);
+        g.globalAlpha = cloudy;
         g.beginPath();
         g.arc(x, y, u, 0, 7);
         g.arc(x + u * 1.2, y - u * 0.5, u * 1.25, 0, 7);
@@ -202,7 +349,11 @@
       g.globalAlpha = 1;
     }
     hill(0.9, 46, 0.2 + px * 0.0006, far);
-    hill(0.96, 38, 1.4 + px * 0.0014, near);
+    const stand = 1.4 + px * 0.0014;
+    const size = clamp(W * 0.05, 40, 84);
+    (W < 960 ? [0.05, 0.94] : [0.035, 0.1, 0.185, 0.84, 0.905, 0.97]).forEach((x, k) => tree(x * W, rise(x * W, 0.96, 38, stand) + 4, size * [1, 0.72, 0.86, 0.8, 1.05, 0.74][k], light, s, k));
+    hill(0.96, 38, stand, near);
+    weather(s, light, night, day);
   }
 
   // ------------------------------------------------------------ what time the page is at
@@ -230,7 +381,7 @@
   }
 
   const hero = $('.hero');
-  /** The words on the opening screen follow the light of the visitor's own hour. */
+  /** The words on the opening screen follow the light behind them, also while the page is scrolled on. */
   function toneHero() {
     if (!hero) return;
     const light = hour >= 7.5 && hour < 17.7;
@@ -258,6 +409,8 @@
     hour = (hour + diff * 0.12 + 24) % 24;
     pointer.sx += (pointer.x - pointer.sx) * 0.06;
     pointer.sy += (pointer.y - pointer.sy) * 0.06;
+    drift(0.05);
+    toneHero();
     draw(hour, ms / 1000);
     if (dial) {
       dial.textContent = clockText(hour);
@@ -268,6 +421,8 @@
   }
   const still = () => {
     hour = target();
+    drift(1);
+    toneHero();
     draw(hour, 3);
   };
 
@@ -287,7 +442,28 @@
         pointer.y = e.clientY / H - 0.5;
       });
     }
+    draw(hour, 0); // so the words have their sky before the first frame
     requestAnimationFrame(frame);
+  }
+
+  const picker = $('.seasons');
+  if (picker) {
+    const buttons = $$('button', picker);
+    const show = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.season === season)));
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        season = b.dataset.season;
+        try {
+          sessionStorage.setItem('season', season);
+        } catch {
+          // Private windows may refuse. The choice then lasts until the page is left.
+        }
+        show();
+        if (calm) still();
+      }),
+    );
+    show();
+    picker.hidden = false;
   }
 
   // ------------------------------------------------------------ the clock
@@ -624,7 +800,7 @@
     ScrollTrigger.addEventListener('refresh', land);
   }
   if (hero) {
-    gsap.from('.hero h1, .hero .lead, .hero .actions, .hero .micro', { y: 26, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out', delay: 0.5, clearProps: 'all' });
+    gsap.from('.hero h1, .hero .lead, .hero .actions, .hero .micro, .hero .seasons', { y: 26, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out', delay: 0.5, clearProps: 'all' });
     gsap.from('.now b', { yPercent: 60, opacity: 0, duration: 1.3, ease: 'expo.out', clearProps: 'all' });
     gsap.to('.hero .wrap', { yPercent: -22, opacity: 0, ease: 'none', scrollTrigger: { trigger: hero, start: '35% top', end: 'bottom 15%', scrub: true } });
   }

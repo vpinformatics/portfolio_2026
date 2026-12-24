@@ -1,7 +1,7 @@
 import SiteHeader from '../../components/SiteHeader';
 import SiteFooter from '../../components/SiteFooter';
 import SvgIcon from '../../components/SvgIcon';
-import { products, siteUrl } from '../../components/siteData';
+import { products, siteUrl, socialImages } from '../../components/siteData';
 
 const title = 'Products';
 const socialTitle = `${title} | VP Informatics`;
@@ -11,8 +11,8 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: '/products' },
-  openGraph: { type: 'website', url: `${siteUrl}/products`, title: socialTitle, description },
-  twitter: { card: 'summary_large_image', title: socialTitle, description },
+  openGraph: { type: 'website', url: `${siteUrl}/products`, title: socialTitle, description, images: socialImages },
+  twitter: { card: 'summary_large_image', title: socialTitle, description, images: socialImages },
 };
 
 export default function ProductsIndexPage() {
