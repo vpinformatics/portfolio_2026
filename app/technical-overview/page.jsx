@@ -26,7 +26,7 @@ const headerLinks = [
   ['#machines', 'Machines'],
   ['#safety', 'Data safety'],
 ];
-const headerCta = ['/custom-software-solutions#contact', 'Request a workflow review'];
+const headerCta = ['/custom-software-solutions#contact', 'Get your process checked'];
 
 // What is engraved on each layer. Every technology listed is used in a VP Informatics project. Add a new one only once it is.
 const layers = [
@@ -43,7 +43,7 @@ const projects = [
   { name: 'PCB order and production portal', use: 'Customer orders connected to production stages', tech: ['Angular', 'Node.js', 'MySQL'], href: '/case-studies/pcb-electronics' },
   { name: 'Embroidery machine monitoring', use: 'Thread breaks, needle and head faults, efficiency', tech: ['IoT hardware'], href: '/case-studies/iot-embroidery' },
   { name: 'WhatsApp CRM', use: 'Shared inbox, campaigns, and automation', tech: ['Angular', 'Node.js', 'MySQL', 'Redis'], href: '/products/whatsapp-crm' },
-  { name: 'Giftism', use: 'Gift catalogue, quote requests, and admin console', tech: ['Next.js'], href: '/case-studies/giftism' },
+  { name: 'Corporate gifting', use: 'Gift catalogue, quote requests, and admin console', tech: ['Next.js'], href: '/case-studies/giftism' },
   { name: 'DaySpark', use: 'Alarms, reminders, timers, and counters', tech: ['Android'], href: '/dayspark' },
 ];
 
@@ -163,7 +163,7 @@ export default function TechnicalOverviewPage() {
             </div>
             <KeysArt />
           </div>
-          <div className={s.knotEnd}><a href="/custom-software-solutions#contact" className={s.button}>Request a workflow review</a></div>
+          <div className={s.knotEnd}><a href="/custom-software-solutions#contact" className={s.button}>Get your process checked</a></div>
         </section>
       </main>
       <SiteFooter />

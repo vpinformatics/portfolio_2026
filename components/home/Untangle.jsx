@@ -7,11 +7,11 @@ const POINTS = 420;
 const CHUNKS = 42; // drawn one after another, each with a paper-coloured edge, so the thread crosses over itself
 
 const stops = [
-  { name: 'Order', now: 'Entered once', ask: 'Where is this order?' },
-  { name: 'Plan', now: 'Set by your rules', ask: 'Who has the latest sheet?' },
-  { name: 'Stock', now: 'Reserved for the job', ask: 'Do we have the material?' },
-  { name: 'Quality', now: 'Checked and recorded', ask: 'Did quality approve it?' },
-  { name: 'Dispatch', now: 'On its way', ask: 'Has it left yet?' },
+  { name: 'Order', now: 'Entered only once', ask: 'Where is this order?' },
+  { name: 'Plan', now: 'Made by your rules', ask: 'Which sheet is the latest?' },
+  { name: 'Stock', now: 'Kept for this job', ask: 'Do we have the material?' },
+  { name: 'Quality', now: 'Checked and saved', ask: 'Is the quality OK?' },
+  { name: 'Dispatch', now: 'On the way', ask: 'Is it dispatched?' },
 ];
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -142,7 +142,7 @@ export default function Untangle({ children }) {
           ))}
         </ol>
         <label className={s.pull}>
-          <span className={s.pullText}>Pull the thread</span>
+          <span className={s.pullText}>Drag the red dot</span>
           <input ref={range} type="range" min="0" max="100" defaultValue="0" className={s.range} />
         </label>
       </div>

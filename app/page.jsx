@@ -1,5 +1,6 @@
 import App from '../components/App';
-import { faqData, orgData, businessCards, logoUrl } from '../components/siteData';
+import { faqData, businessCards } from '../components/liveHomeData';
+import { orgData, logoUrl } from '../components/siteData';
 
 export default function Page() {
   const organizationJsonLd = {

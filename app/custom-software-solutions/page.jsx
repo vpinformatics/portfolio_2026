@@ -4,7 +4,7 @@ import { logoUrl, orgData, siteUrl, socialImages } from '../../components/siteDa
 const path = '/custom-software-solutions';
 const title = 'Custom Software for Manufacturers in India';
 const socialTitle = `${title} | VP Informatics`;
-const description = 'Custom software that connects orders, planning, stock, quality, and dispatch. Works alongside your ERP. Request a workflow review from VP Informatics.';
+const description = 'Custom software that connects orders, planning, stock, quality, and dispatch. It works with your present ERP. Get your process checked by VP Informatics.';
 
 export const metadata = {
   title,

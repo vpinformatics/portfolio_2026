@@ -35,20 +35,20 @@ export const KeysArt = () => (
 );
 
 const objects = [
-  [MapArt, 'A map of where work gets stuck', 'We follow one real order through your business and mark every wait, call, and spreadsheet.'],
-  [ScopeArt, 'A scope you can say no to', 'It says what to build first, what stays in your ERP, and what to leave alone.'],
-  [ScreenArt, 'Software running on your real jobs', 'We run it beside your current process, with the people who will use it every day.'],
-  [KeysArt, 'The keys', 'You get the documentation, your team gets the training, and the system is yours.'],
+  [MapArt, 'A map of where work stops', 'We follow one real order in your business. We mark every delay, phone call, and Excel sheet.'],
+  [ScopeArt, 'A plan. You can say yes or no', 'It shows what to make first, what stays in your ERP, and what we should not change.'],
+  [ScreenArt, 'Software working on your real jobs', 'We run it together with your present system. Your own team uses it and tests it.'],
+  [KeysArt, 'The system is yours', 'You get all the documents. Your team gets the training. You are the owner.'],
 ];
 
 export function Process() {
   return (
     <section id="process" className={`${s.band} ${s.anchor}`}>
-      <h2>Four things you will hold in your hands</h2>
-      <p className={s.lead}>Each step ends with something you can look at, question, and keep.</p>
+      <h2>Four steps, and what you get in each</h2>
+      <p className={s.lead}>After each step, you get something you can see, ask about, and keep.</p>
       <ol className={s.line}>
-        {objects.map(([Art, title, text]) => (
-          <li key={title}><div className={s.hung}><Art /></div><h3>{title}</h3><p>{text}</p></li>
+        {objects.map(([Art, title, text], i) => (
+          <li key={title}><div className={s.hung}><Art /></div><p className={s.step}>Step {i + 1}</p><h3>{title}</h3><p>{text}</p></li>
         ))}
       </ol>
     </section>
@@ -58,7 +58,7 @@ export function Process() {
 export function Products() {
   return (
     <section id="products" className={`${s.band} ${s.sky} ${s.anchor}`}>
-      <h2>Ready now, if you cannot wait for custom</h2>
+      <h2>Ready products, if you need something fast</h2>
       <div className={s.shelf}>
         <article className={s.crm}>
           <div className={s.chat} role="img" aria-label="Example of a shared WhatsApp inbox: a customer asks a question, it is assigned to a teammate, and a reminder is set">
@@ -68,14 +68,14 @@ export function Products() {
             <span className={s.note}>Follow-up set for Friday, 11:00</span>
           </div>
           <h3>WhatsApp CRM</h3>
-          <p>Your whole team answers from one WhatsApp number, and every chat has someone responsible for it.</p>
-          <a href="/products/whatsapp-crm" className={s.more}>Explore the WhatsApp CRM</a>
+          <p>Your full team replies from one WhatsApp number. Every chat has one responsible person.</p>
+          <a href="/products/whatsapp-crm" className={s.more}>See the WhatsApp CRM</a>
         </article>
         <article className={s.site}>
-          <div className={s.tag}><span>Business website</span><strong>₹11,000</strong><span>Domain, hosting, and business email included for the first year</span></div>
+          <div className={s.tag}><span>Business website</span><strong>₹11,000</strong><span>Domain, hosting, and business email are included for the first year</span></div>
           <h3>Business website</h3>
-          <p>One price for a mobile-friendly website, so customers can find you and get in touch.</p>
-          <a href="/products/static-website" className={s.more}>See what the price includes</a>
+          <p>One price for a website that works well on mobile. Customers can find you and contact you.</p>
+          <a href="/products/static-website" className={s.more}>See what you get in this price</a>
         </article>
         <article className={s.app}>
           <div className={s.phoneCut}>
@@ -83,8 +83,8 @@ export function Products() {
             <img src="/dayspark/screens/home.webp" alt="DaySpark home screen with the next alarm, timers, and upcoming alarms" width="720" height="1600" loading="lazy" decoding="async" />
           </div>
           <h3>DaySpark</h3>
-          <p>Our own Android app for alarms, reminders, timers, and counters. Free, with no ads. Coming soon to Google Play.</p>
-          <a href="/dayspark" className={s.more}>Spend a day with DaySpark</a>
+          <p>Our own Android app for alarms, reminders, timers, and counters. It is free and has no ads. Coming soon on Google Play.</p>
+          <a href="/dayspark" className={s.more}>See DaySpark</a>
         </article>
       </div>
     </section>

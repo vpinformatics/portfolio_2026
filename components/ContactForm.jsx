@@ -6,24 +6,25 @@ import s from './home/home.module.css';
 const WEBHOOK_URL = 'https://automation.vpinformatics.in/webhook/ContactUsWeb';
 
 // The first six values match the homepage form, so the automation behind the webhook sees the same names.
+// The second value is what the visitor reads.
 const challenges = [
-  'Production Planning',
-  'Inventory Visibility',
-  'Quality Control',
-  'Dispatch Management',
-  'ERP Limitations',
-  'Dependency On Key Personnel',
-  'WhatsApp Sales And Support',
-  'Website Or Online Catalogue',
-  'Other',
+  ['Production Planning', 'Production planning'],
+  ['Inventory Visibility', 'Stock and material'],
+  ['Quality Control', 'Quality check'],
+  ['Dispatch Management', 'Dispatch'],
+  ['ERP Limitations', 'Something our ERP cannot do'],
+  ['Dependency On Key Personnel', 'Work depends on one person'],
+  ['WhatsApp Sales And Support', 'Sales and support on WhatsApp'],
+  ['Website Or Online Catalogue', 'Website or online catalogue'],
+  ['Other', 'Other'],
 ];
 
-const emptyForm = { name: '', company: '', phone: '', email: '', challenge: challenges[0], message: '' };
+const emptyForm = { name: '', company: '', phone: '', email: '', challenge: challenges[0][0], message: '' };
 const newCaptcha = () => ({ a: Math.floor(Math.random() * 9) + 1, b: Math.floor(Math.random() * 9) + 1 });
 
-/** A gap in the letter, with its label printed underneath. */
+/** A gap in the letter, with its label printed above it. */
 function Blank({ id, label, wide, full, children }) {
-  return <span className={`${s.blank} ${wide ? s.wide : ''} ${full ? s.full : ''}`}>{children}<label htmlFor={id}>{label}</label></span>;
+  return <span className={`${s.blank} ${wide ? s.wide : ''} ${full ? s.full : ''}`}><label htmlFor={id}>{label}</label>{children}</span>;
 }
 
 export default function ContactForm() {
@@ -63,7 +64,7 @@ export default function ContactForm() {
         }),
       });
       if (!res.ok) throw new Error('Request failed');
-      const text = `Hi, I just requested a workflow review.\nName: ${form.name}\nCompany: ${form.company}\nTopic: ${form.challenge}`;
+      const text = `Hi, I filled the form on your website.\nName: ${form.name}\nCompany: ${form.company}\nTopic: ${form.challenge}`;
       setWhatsappUrl(`https://wa.me/919664743159?text=${encodeURIComponent(text)}`);
       setStatus('sent');
     } catch {
@@ -76,8 +77,8 @@ export default function ContactForm() {
   if (status === 'sent') {
     return (
       <div role="status" className={s.sent}>
-        <h3>We have your letter</h3>
-        <p>We will reply within one business day. If it is urgent, continue on WhatsApp. Your details will be filled in for you.</p>
+        <h3>We got your letter</h3>
+        <p>We will reply within 1 working day. If it is urgent, send us a WhatsApp message. Your details are already written in it.</p>
         <div className={s.knotEnd}><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={s.button}>Continue on WhatsApp</a></div>
       </div>
     );
@@ -92,27 +93,27 @@ export default function ContactForm() {
           {' '}from <Blank id="cf-company" label="Company"><input id="cf-company" name="company" autoComplete="organization" value={form.company} onChange={onChange} /></Blank><span className={s.dotEnd}>.</span>
         </div>
         <div className={s.sentence}>
-          We need help with <Blank id="cf-challenge" label="Choose the closest one" wide><select id="cf-challenge" name="challenge" value={form.challenge} onChange={onChange}>
-            {challenges.map((c) => <option key={c}>{c}</option>)}
+          We need help with <Blank id="cf-challenge" label="Choose one" wide><select id="cf-challenge" name="challenge" value={form.challenge} onChange={onChange}>
+            {challenges.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select></Blank><span className={s.dotEnd}>.</span>
         </div>
         <div className={s.sentence}>
-          <Blank id="cf-message" label="What happens today, and what would you like instead?" full><textarea id="cf-message" name="message" rows="4" value={form.message} onChange={onChange} /></Blank>
+          <Blank id="cf-message" label="What is the problem today? What do you want instead?" full><textarea id="cf-message" name="message" rows="4" value={form.message} onChange={onChange} /></Blank>
         </div>
         <div className={s.sentence}>
-          Write to me at <Blank id="cf-email" label="Email (required)" wide><input id="cf-email" name="email" type="email" autoComplete="email" required value={form.email} onChange={onChange} /></Blank>
-          {' '}or call <Blank id="cf-phone" label="Phone or WhatsApp"><input id="cf-phone" name="phone" type="tel" autoComplete="tel" value={form.phone} onChange={onChange} /></Blank><span className={s.dotEnd}>.</span>
+          My email is <Blank id="cf-email" label="Email (required)" wide><input id="cf-email" name="email" type="email" autoComplete="email" required value={form.email} onChange={onChange} /></Blank>
+          {' '}and my phone is <Blank id="cf-phone" label="Phone or WhatsApp"><input id="cf-phone" name="phone" type="tel" autoComplete="tel" value={form.phone} onChange={onChange} /></Blank><span className={s.dotEnd}>.</span>
         </div>
         <input type="text" name="website" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute left-[-9999px] w-px h-px opacity-0" />
         <div className={s.sum}>
-          <label htmlFor="cf-captcha">To stop spam, what is {captcha.a} + {captcha.b}?</label>
+          <label htmlFor="cf-captcha">To stop spam, please add: <span className={s.nowrap}>{captcha.a} + {captcha.b} =</span></label>
           <input id="cf-captcha" inputMode="numeric" autoComplete="off" required value={answer} onChange={(e) => setAnswer(e.target.value)} aria-invalid={answerWrong} aria-describedby={answerWrong ? 'cf-captcha-error' : undefined} />
         </div>
-        {answerWrong && <p id="cf-captcha-error" role="alert" className={s.problem}>That answer does not match. Please try the new sum.</p>}
-        {status === 'failed' && <p role="alert" className={s.problem}>Your request was not sent. Check your connection and try again, or email vpinformatics365@gmail.com.</p>}
+        {answerWrong && <p id="cf-captcha-error" role="alert" className={s.problem}>This answer is wrong. Please add the new numbers.</p>}
+        {status === 'failed' && <p role="alert" className={s.problem}>Your letter was not sent. Check your internet and try again, or email vpinformatics365@gmail.com.</p>}
       </div>
       <div className={s.knotEnd}>
-        <button type="submit" disabled={status === 'sending'} className={s.button}>{status === 'sending' ? 'Sending…' : 'Request a workflow review'}</button>
+        <button type="submit" disabled={status === 'sending'} className={s.button}>{status === 'sending' ? 'Sending…' : 'Get your process checked'}</button>
       </div>
     </form>
   );

@@ -6,7 +6,7 @@ import WhatsAppIcon from './WhatsAppIcon';
 import AnimatedSection from './AnimatedSection';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
-import { faqData, businessCards, portfolioSummary } from './siteData';
+import { faqData, businessCards, portfolioSummary } from './liveHomeData';
 
 function SectionLabel({ children, dark }) {
   return (
