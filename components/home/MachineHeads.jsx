@@ -30,12 +30,12 @@ export default function MachineHeads() {
       </div>
       <div className={s.readout} role="status">
         {broken === null ? (
-          <><strong>All 12 heads running</strong><span>Efficiency is being recorded</span></>
+          <><strong>All 12 heads are running</strong><span>Machine efficiency is being recorded</span></>
         ) : (
-          <><strong>Head {broken + 1}, needle {needleOf(broken) + 1}: thread break</strong><span>Machine stopped. Supervisor alerted</span></>
+          <><strong>Head {broken + 1}, needle {needleOf(broken) + 1}: thread broken</strong><span>Machine stopped. Supervisor gets an alert</span></>
         )}
       </div>
-      <p className={s.tryIt}>This is an example machine. Press a head to break its thread, and press it again to fix it.</p>
+      <p className={s.tryIt}>This is only an example. Press any number to break its thread. Press it again to fix it.</p>
     </div>
   );
 }

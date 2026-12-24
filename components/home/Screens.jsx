@@ -27,19 +27,19 @@ export function GiftismScreens({ eager = false }) {
     <div className={s.screens}>
       <figure className={s.screenMain}>
         <BrowserFrame eager={eager} address={address} src="/clients/giftism-home.webp" width={1600} height={1000} alt="Giftism home page with a Diwali corporate gifting banner and gift hampers" />
-        <figcaption>The home page changes with the season, so festive gifts are the first thing a buyer sees.</figcaption>
+        <figcaption>The home page changes with the season. At Diwali, buyers see Diwali gifts first.</figcaption>
       </figure>
       <figure className={s.screenPhone}>
         <PhoneFrame src="/clients/giftism-phone.webp" alt="Giftism catalogue on a phone, two gift sets in a row with Add to Quote buttons" />
-        <figcaption>The same catalogue on a phone.</figcaption>
+        <figcaption>The same products on a phone.</figcaption>
       </figure>
       <figure className={s.screenHalf}>
         <BrowserFrame address={address} src="/clients/giftism-catalogue.webp" alt="Giftism catalogue with filters and a minimum order quantity on every product" />
-        <figcaption>Every product shows its minimum order, so nobody asks for ten.</figcaption>
+        <figcaption>Every product shows its minimum order. So buyers do not ask for only 10 pieces.</figcaption>
       </figure>
       <figure className={s.screenHalf}>
         <BrowserFrame address={address} src="/clients/giftism-quote.webp" alt="Giftism quote request with three products in the quote list and the buyer’s details below" />
-        <figcaption>One quote request can hold several products, each with its own quantity.</figcaption>
+        <figcaption>Buyers can ask the price of many products in one request.</figcaption>
       </figure>
     </div>
   );

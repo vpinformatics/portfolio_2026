@@ -74,7 +74,7 @@ Google usually shows about 60 characters of a title and 155 of a description. Ev
 |---|---|---|---|
 | 1 | Hero carousel | Five competing messages; the main heading keeps changing | One fixed heading and one main button. A tangled red thread, which the visitor can pull straight, shows the idea instead of explaining it |
 | 2 | Moving outcome strip | Keeps moving, no context | Three results drawn to scale: a measuring tape, a thousand dots, a hundred sheets |
-| 3 | Business continuity risk | Good idea, wordy | Now “Continuity” in the account book |
+| 3 | Business continuity risk | Good idea, wordy | Now “Non-stop work” in the account book |
 | 4 | ERP gap assessment | Repeats section 3 | Dropped. The thread and the contact letter cover it |
 | 5 | Before / after workflow | Repeats section 3 | One before and now line beside each project |
 | 6 | Six software outcomes | Useful, but reads like a table | Shown through the projects themselves |
@@ -90,9 +90,9 @@ Google usually shows about 60 characters of a title and 155 of a description. Ev
 
 Customer satisfaction describes how a project *felt*. Owners buy what happens *after* it. The chosen message is:
 
-> **We owe you more than satisfaction.**
+> **We promise more than a happy customer.**
 
-It fits the company's existing idea and is supported by the case studies. It is written as a *bahi-khata*, the red cloth-bound account book: what the owner brings on one side, what VP Informatics owes on the other. The six accounts are control, time, money, continuity, ownership and honesty.
+It fits the company's existing idea and is supported by the case studies. It is written as a *bahi-khata*, the red cloth-bound account book: the owner's problem today on one side, the promise of VP Informatics on the other. The six accounts are control, time, money, non-stop work, ownership and honesty.
 
 ## 8. SEO audit
 
@@ -119,7 +119,7 @@ Notes:
 
 **Content**
 1. Say what the visitor gets before how it works.
-2. Use the customer's words: order, stock, dispatch, follow-up.
+2. Use the customer's words: order, stock, dispatch, follow-up. Many readers are not fluent in English, so keep sentences short, use common words, and avoid idioms.
 3. Make each point once.
 4. Give every number its context.
 5. Never publish a quote, logo or figure that cannot be backed up.
@@ -183,7 +183,7 @@ The display type is Anek Latin, from an Indian type foundry. The thread, colours
 
 | Item | Who |
 |---|---|
-| Confirm the promises in the account book, especially a plain no when software is not needed | VP Informatics |
+| Confirm the promises in the account book, especially telling a client when new software is not needed | VP Informatics |
 | Collect two or three real testimonials with permission | VP Informatics |
 | Confirm the public address. The older site says Gandhinagar, Gujarat | VP Informatics |
 | Confirm the older site's claims ("10+ years", "50+ projects") before reusing them | VP Informatics |

@@ -31,7 +31,7 @@ export default function CaseStudyArticle({ project }) {
         <div className="lg:col-span-4 bg-white/10 border border-white/10 rounded-3xl p-6">
           <div className="text-[10px] font-black uppercase tracking-widest text-red-300 mb-2">Business Outcome</div>
           <div className="text-2xl font-black text-white">{project.outcome}</div>
-          {project.clientUrl && <a href={project.clientUrl} target="_blank" rel="noopener" className="mt-5 inline-flex bg-white text-slate-950 px-5 py-3 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-red-600 hover:text-white transition-all">Visit {project.clientName} Website</a>}
+          {project.clientUrl && <a href={project.clientUrl} target="_blank" rel="noopener" className="mt-5 inline-flex bg-white text-slate-950 px-5 py-3 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-red-600 hover:text-white transition-all">Visit The Website</a>}
         </div>
       </div>
 

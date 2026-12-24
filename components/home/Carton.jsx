@@ -4,10 +4,10 @@ import { useState } from 'react';
 import s from './home.module.css';
 
 const panels = [
-  ['Enquiry', 'What the customer asked for, written down once.'],
+  ['Enquiry', 'What the customer needs. Written only once.'],
   ['Production', 'Job card, planning, and live status.'],
-  ['Dispatch', 'Released when the job is ready, not when someone remembers.'],
-  ['Invoice', 'Prepared from the same record. Nothing typed again.'],
+  ['Dispatch', 'Goes out when the job is ready. Nobody has to remember it.'],
+  ['Invoice', 'Made from the same record. No typing again.'],
 ];
 
 /** Each panel holds the next one, so folding one crease carries the rest with it, as on a real carton. */
@@ -32,7 +32,7 @@ export default function Carton() {
     <div className={s.cartonArea}>
       <div className={`${s.net} ${folded ? s.folded : ''}`}><Panel i={0} /></div>
       <button type="button" className={s.foldButton} aria-pressed={folded} onClick={() => setFolded(!folded)}>
-        {folded ? 'Open it flat' : 'Fold the carton'}
+        {folded ? 'Open the box' : 'Make the box'}
       </button>
     </div>
   );

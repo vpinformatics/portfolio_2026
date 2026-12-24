@@ -31,19 +31,19 @@ export const exploreLinks = [
 ];
 
 export const faqData = [
-  ['Do we need to replace our ERP?', 'No. Most projects extend, automate, or integrate with existing systems. We eliminate the operational gaps around your ERP, spreadsheets, people, and production workflows.'],
-  ['What happens if key personnel leave?', 'The objective is to move operational knowledge into workflows and systems so planning, approvals, allocation, and visibility remain consistent even when specific people are unavailable.'],
-  ['Is custom software expensive?', 'The goal is measurable operational ROI, not software ownership. We focus on reducing long-term inefficiencies, manual dependency, repeated errors, and visibility gaps.'],
-  ['What kind of companies are the best fit?', 'Manufacturers where planning, inventory, approvals, dispatch, or reporting still depend on spreadsheets, phone calls, manual decisions, or highly experienced employees.']
+  ['Do we need to replace our ERP?', 'No. Most projects add to your present system, connect with it, or make it automatic. We close the gaps between your ERP, Excel sheets, people, and production work.'],
+  ['What if important people leave the job?', 'We put their knowledge into the system. Planning, approvals, work allocation, and live status stay the same, even when some people are not there.'],
+  ['Is custom software expensive?', 'The goal is a return you can measure, not only to own software. We reduce wasted time, manual work, repeated mistakes, and work you cannot see.'],
+  ['Which companies are the best fit?', 'Manufacturers whose planning, stock, approvals, dispatch, or reports still depend on Excel, phone calls, manual decisions, or very experienced employees.'],
 ];
 
 export const businessCards = [
-  { icon: '⏱️', title: 'Production Planning', problem: 'Planning 3 complex production jobs required nearly 4 hours every day.', solution: 'Automated job orchestration and validation.', outcome: '4 Hours → 30 Minutes', points: ['8× Faster Planning', 'Better Delivery Confidence', 'Reduced Planning Bottlenecks'] },
-  { icon: '📉', title: 'Material Optimization', problem: 'Material calculations depended on manual decisions.', solution: 'Intelligent sheet optimization and planning.', outcome: 'Up To 15% Waste Reduction', points: ['Lower Material Cost', 'Better Margin Control', 'Predictable Consumption'] },
-  { icon: '🏭', title: 'Production Forecasting', problem: 'Shortages were discovered only after production delays occurred.', solution: 'Real-time machine input forecasting.', outcome: 'Predictive Production Visibility', points: ['Better Utilization', 'Earlier Bottleneck Detection', 'More Reliable Production Planning'] },
-  { icon: '✅', title: 'Quality Control', problem: 'Manual approvals increased dispatch risk.', solution: 'Automated quality gates.', outcome: 'Controlled Production Release', points: ['Lower Rejection', 'Higher Process Discipline', 'Safer Dispatch Decisions'] },
-  { icon: '📦', title: 'Inventory Visibility', problem: 'Inventory verification was manual.', solution: 'Live stock movement intelligence.', outcome: '99.8% Inventory Accuracy', points: ['Better Stock Confidence', 'Fewer Production Delays', 'Lower Verification Effort'] },
-  { icon: '🚚', title: 'Smart Dispatch', problem: 'Dispatch planning consumed operational time.', solution: 'Automated logistics and trip execution.', outcome: 'Faster Shipment Release', points: ['Less Paperwork', 'Audit-Ready Operations', 'Faster Dispatch Execution'] }
+  { title: 'Production planning', problem: 'Planning 3 difficult jobs took almost 4 hours every day.', solution: 'The software plans the jobs and checks the plan.', outcome: '4 hours → 30 minutes', points: ['8 times faster planning', 'More sure about delivery', 'Fewer delays in planning'] },
+  { title: 'Material saving', problem: 'People decided by hand how much material to use.', solution: 'The software finds the best way to use each sheet.', outcome: 'Up to 15% less waste', points: ['Lower material cost', 'Better control of profit', 'You know how much material you will use'] },
+  { title: 'Production forecast', problem: 'Shortages were found only after production was late.', solution: 'A live forecast of what each machine needs.', outcome: 'See problems before they happen', points: ['Better use of machines', 'Find delays earlier', 'Production plans you can trust'] },
+  { title: 'Quality control', problem: 'Approvals by hand made dispatch risky.', solution: 'Automatic quality checks.', outcome: 'Goods move only after approval', points: ['Less rejection', 'Better discipline in the process', 'Safer dispatch decisions'] },
+  { title: 'Stock', problem: 'Stock was checked by hand.', solution: 'A live record of every stock movement.', outcome: '99.8% correct stock', points: ['More trust in stock numbers', 'Fewer production delays', 'Less work to check stock'] },
+  { title: 'Dispatch', problem: 'Planning the dispatch took a lot of time.', solution: 'Automatic transport and trip planning.', outcome: 'Goods go out faster', points: ['Less paperwork', 'Records ready for audit', 'Faster dispatch work'] },
 ];
 
 export const portfolioSummary = [
@@ -51,7 +51,7 @@ export const portfolioSummary = [
   { id: 'pcb-electronics', industry: 'PCB / Electronics Manufacturing', headline: 'B2C order portal connected to admin production management', outcome: 'Portal-to-production control', items: [['B2C Order Intake', 'Customer orders captured digitally'], ['Admin Production Portal', 'Work allocation and stage tracking'], ['Quality & Traceability', 'Better visibility across batches and jobs']] },
   { id: 'textile-embroidery', industry: 'Textile / Embroidery / Job Work', headline: 'Complex cloth, yarn, pieces, manufacturing, and rate calculation', outcome: 'Consistent costing with less waste', items: [['Requirement Calculation', 'Color-wise cloth, yarn, and piece logic'], ['Rate & Job Work Engine', 'Repeatable pricing and production rules'], ['Waste Reduction Logic', 'Planning designed for least wastage']] },
   { id: 'iot-embroidery', industry: 'Industrial IoT / Embroidery Machine Efficiency', headline: 'Machine efficiency visibility with thread-break and needle/head fault detection', outcome: 'Real-time machine fault visibility', items: [['Thread Break Detection', 'Identify stoppage reason faster'], ['Needle & Head Tracking', 'Know where the break happened'], ['Machine Efficiency Dashboard', 'Track utilization, downtime, and fault patterns']] },
-  { id: 'giftism', industry: 'Giftism / Corporate Gifting', headline: 'Online gift catalogue with bulk quote requests and an admin console', outcome: 'Catalogue-to-quote website', items: [['Product Catalogue', 'Browse by category, collection, and occasion'], ['Quote List', 'Buyers request bulk quotes instead of paying online'], ['Admin Console', 'Products, pages, quotes, and SEO in one place']] }
+  { id: 'giftism', industry: 'Corporate Gifting', headline: 'Online gift catalogue with bulk quote requests and an admin console', outcome: 'Catalogue-to-quote website', items: [['Product Catalogue', 'Browse by category, collection, and occasion'], ['Quote List', 'Buyers request bulk quotes instead of paying online'], ['Admin Console', 'Products, pages, quotes, and SEO in one place']] }
 ];
 
 export const caseStudies = [
@@ -116,13 +116,12 @@ export const caseStudies = [
   {
     id: 'giftism',
     label: 'Corporate Gifting / Website & Catalogue',
-    title: 'Giftism: Corporate Gifting Catalogue With Quote Requests',
-    metaTitle: 'Giftism Website Case Study',
-    metaDescription: 'How VP Informatics built Giftism, a corporate gifting website with a filterable catalogue, bulk quote requests, and an admin console.',
+    title: 'Corporate Gifting Catalogue With Quote Requests',
+    metaTitle: 'Corporate Gifting Website Case Study',
+    metaDescription: 'How VP Informatics built a corporate gifting website with a filterable catalogue, bulk quote requests, and an admin console.',
     outcome: 'Buyers Choose Products And Ask For A Quote In One Visit',
-    intro: 'Giftism is a corporate gifting company in Ahmedabad that brands and delivers gift sets, desktop accessories, trophies, and awards for businesses across India. We built its website: a product catalogue for buyers and an admin console for the team.',
+    intro: 'Our client is a corporate gifting company in Ahmedabad that brands and delivers gift sets, desktop accessories, trophies, and awards for businesses across India. We built its website: a product catalogue for buyers and an admin console for the team.',
     clientUrl: 'https://giftism.vpinformatics.in/',
-    clientName: 'Giftism',
     headings: {
       problem: 'What The Website Had To Solve',
       risk: 'Why It Matters In Corporate Gifting',

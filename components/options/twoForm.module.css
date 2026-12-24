@@ -1,0 +1,14 @@
+.form,.done{padding:38px;border-radius:18px;background:#fff;color:#191B2A}
+.done h3{font-size:28px}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.wide{grid-column:1/-1}
+.cells label{display:block;margin-bottom:6px;font-size:16px;font-weight:600}
+.cells :is(input,select,textarea){width:100%;min-height:52px;padding:10px 14px;border:1.5px solid #A3A6B8;border-radius:9px;background:#F6F6FA;color:inherit;font-size:18px}
+.cells :is(input,select,textarea):focus{background:#fff}
+.send{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:22px}
+.send p{flex:1 1 180px;font-size:15px;line-height:1.35;color:#565A70}
+.button{min-height:56px;padding:0 28px;border-radius:11px;background:#191B2A;color:#fff;font-weight:650;font-size:18px}
+.button:hover{background:#D9161E}.button:disabled{opacity:.6}
+.links{margin-top:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.error{margin-top:16px;padding:12px 14px;border-radius:9px;background:#FCE8E8;color:#9B1016;font-weight:600}
+@media(max-width:560px){.cells{grid-template-columns:minmax(0,1fr)}.form,.done{padding:24px 18px}.button{width:100%}}

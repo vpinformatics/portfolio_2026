@@ -12,13 +12,21 @@ function Change({ before, now }) {
   );
 }
 
+const kinds = [
+  ['printing', 'Printing and packaging', '#CDA473'],
+  ['pcb', 'Electronics and PCB', '#0A5238'],
+  ['embroidery', 'Embroidery and job work', '#23275E'],
+  ['machines', 'Machine monitoring', '#9AA5AB'],
+  ['gifting', 'Gifting and bulk sales', '#F5B93C'],
+];
+
 const boardStops = [
-  ['Order portal', 'The customer places the order online'],
-  ['Admin review', 'Details are checked and released'],
-  ['Production', 'Each stage is assigned and tracked'],
-  ['Quality check', 'Nothing moves on until it passes'],
-  ['Traceability', 'Job, batch, and order stay linked'],
-  ['Order status', 'The answer goes back to the customer'],
+  ['Order portal', 'The customer gives the order online'],
+  ['Admin review', 'Your team checks it and starts the job'],
+  ['Production', 'Every step is given to someone and tracked'],
+  ['Quality check', 'The job moves ahead only after it passes'],
+  ['Full record', 'Job, batch, and order stay connected'],
+  ['Order status', 'The customer gets the update'],
 ];
 
 function Board() {
@@ -57,81 +65,85 @@ function Paisley() {
 }
 
 const threads = [
-  ['#F2A81D', 'Cloth', 'worked out for each colour'],
-  ['#E5386D', 'Yarn', 'worked out for each colour'],
+  ['#F2A81D', 'Cloth', 'calculated for each colour'],
+  ['#E5386D', 'Yarn', 'calculated for each colour'],
   ['#2FB5A0', 'Pieces', 'counted for every size and step'],
-  ['#F7EBD3', 'Rate', 'the same rule for every job'],
+  ['#F7EBD3', 'Rate', 'same rule for every job'],
 ];
 
 export default function Portfolio() {
   return (
     <div id="work" className={s.anchor}>
       <section className={`${s.band} ${s.short}`}>
-        <h2>Five businesses, five different tangles</h2>
-        <p className={s.lead}>No two were stuck in the same place, so no two got the same software. Here is each one, drawn in the material it works with.</p>
+        <h2>Five businesses, five different problems</h2>
+        <p className={s.lead}>Each business had a different problem. So we made different software for each one.</p>
+        <nav aria-label="Projects by type of business" className={s.jump}>
+          <p>Which one is like your business?</p>
+          <ul>{kinds.map(([id, name, colour]) => <li key={id}><a href={`#${id}`} style={{ '--kind': colour }}>{name}</a></li>)}</ul>
+        </nav>
       </section>
 
-      <article className={`${s.band} ${s.kraft}`}>
+      <article id="printing" className={`${s.band} ${s.kraft} ${s.anchor}`}>
         <div className={s.split}>
           <div>
             <p className={s.trade}>Printing and packaging</p>
-            <h3>One order, one sheet</h3>
+            <h3>One order, one record</h3>
           </div>
-          <p>A carton starts as one flat sheet, and every panel is already part of it. This company’s orders now work the same way. The enquiry, the job, the dispatch, and the invoice are one connected record.</p>
+          <p>A box is made from one flat sheet. This company’s orders now work in the same way. Enquiry, production, dispatch, and invoice are all in one record.</p>
         </div>
         <Carton />
         <div className={s.foot}>
-          <Change before="Production status depended on asking the right person at the right time." now="One record runs from the customer’s order to dispatch and invoice." />
-          <a href="/case-studies/printing-packaging" className={s.more}>Read the printing project</a>
+          <Change before="To know the production status, you had to ask the right person at the right time." now="One record shows everything, from the customer’s order to dispatch and invoice." />
+          <a href="/case-studies/printing-packaging" className={s.more}>See the printing project</a>
         </div>
       </article>
 
-      <article className={`${s.band} ${s.pcb}`}>
+      <article id="pcb" className={`${s.band} ${s.pcb} ${s.anchor}`}>
         <div className={s.split}>
           <div>
             <p className={s.trade}>Electronics and PCB</p>
-            <h3>Every order leaves a trace</h3>
+            <h3>See every order at every step</h3>
           </div>
-          <p>Customers order online. The order then travels through review, production, and quality like a signal on a board, and the status finds its own way back to the customer.</p>
+          <p>Customers order online. The order then goes to review, production, and quality check, step by step. The order status goes back to the customer by itself.</p>
         </div>
         <Board />
         <div className={s.foot}>
-          <Change before="Orders arrived online, then production was coordinated by hand." now="Every order becomes a job that can be followed stage by stage." />
-          <a href="/case-studies/pcb-electronics" className={s.more}>Read the PCB project</a>
+          <Change before="Orders came online, but production was managed by hand." now="Every order becomes a job, and you can see each step." />
+          <a href="/case-studies/pcb-electronics" className={s.more}>See the PCB project</a>
         </div>
       </article>
 
-      <article className={`${s.band} ${s.cloths}`}>
+      <article id="embroidery" className={`${s.band} ${s.cloths} ${s.anchor}`}>
         <div className={s.motifRow}>
           <Paisley />
           <div>
             <p className={s.trade}>Embroidery and job work</p>
-            <h3>Same design, same rate, whoever calculates it</h3>
+            <h3>Same design, same rate, every time</h3>
             <ul className={s.spools}>
               {threads.map(([colour, name, text]) => <li key={name} style={{ '--thread': colour }}><strong>{name}</strong> {text}</li>)}
             </ul>
-            <Change before="Costing changed depending on who calculated it." now="Cloth, yarn, and rates follow the same rules every time, planned for the least waste." />
-            <a href="/case-studies/textile-embroidery" className={s.more}>Read the embroidery project</a>
+            <Change before="The cost was different when a different person calculated it." now="Cloth, yarn, and rate use the same rules every time, with a plan for the least waste." />
+            <a href="/case-studies/textile-embroidery" className={s.more}>See the embroidery project</a>
           </div>
         </div>
       </article>
 
-      <article className={`${s.band} ${s.iot}`}>
+      <article id="machines" className={`${s.band} ${s.iot} ${s.anchor}`}>
         <div className={s.split}>
           <div>
             <p className={s.trade}>Machine monitoring</p>
-            <h3>The machine says what stopped it</h3>
+            <h3>The machine tells you why it stopped</h3>
           </div>
-          <p>An embroidery machine has many heads and many needles, and one broken thread stops them all. The system names the head and the needle, so the operator walks straight to it.</p>
+          <p>An embroidery machine has many heads and many needles. If one thread breaks, the full machine stops. The system shows the exact head and needle, so the operator can go directly to it.</p>
         </div>
         <MachineHeads />
         <div className={s.foot}>
-          <Change before="Supervisors searched for the cause each time a machine stopped." now="The screen shows which head and needle had the thread break." />
-          <a href="/case-studies/iot-embroidery" className={s.more}>Read the machine monitoring project</a>
+          <Change before="Each time a machine stopped, the supervisor had to search for the reason." now="The screen shows which head and needle has the broken thread." />
+          <a href="/case-studies/iot-embroidery" className={s.more}>See the machine monitoring project</a>
         </div>
       </article>
 
-      <article className={`${s.band} ${s.gift}`}>
+      <article id="gifting" className={`${s.band} ${s.gift} ${s.anchor}`}>
         <svg className={s.bow} viewBox="0 0 160 110" aria-hidden="true">
           <path d="M80 52C50 4 8 2 6 34S46 72 80 56Z" fill="#D31F2B" />
           <path d="M80 52C110 4 152 2 154 34S114 72 80 56Z" fill="#D31F2B" />
@@ -142,13 +154,13 @@ export default function Portfolio() {
         <div className={s.split}>
           <div>
             <p className={s.trade}>Giftism, corporate gifting</p>
-            <h3>A shop window for orders of fifty or more</h3>
+            <h3>A website for gift orders of 50 or more</h3>
           </div>
-          <p>Giftism brands and delivers gifts in bulk, so an ordinary shopping cart would not fit. Buyers fill one quote list instead, and the team looks after products, pages, and requests from its own admin console.</p>
+          <p>Giftism sells company gifts in bulk, with the buyer’s branding. A normal shopping cart is not right for this. So buyers make one list and ask for the price. The Giftism team manages products, pages, and requests from its own admin panel.</p>
         </div>
         <GiftismScreens />
         <div className={s.foot}>
-          <a href="/case-studies/giftism" className={s.more}>Read the Giftism project</a>
+          <a href="/case-studies/giftism" className={s.more}>See the Giftism project</a>
           <a href="https://giftism.vpinformatics.in/" target="_blank" rel="noopener" className={s.more}>Visit the Giftism website</a>
         </div>
       </article>

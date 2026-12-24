@@ -14,21 +14,21 @@ function Dots() {
 export function Results() {
   return (
     <section id="results" className={`${s.band} ${s.anchor}`}>
-      <h2>Three results, drawn to scale</h2>
+      <h2>Three results you can see</h2>
       <div className={s.tapeBox}>
-        <p className={s.tapeLabel}><strong>4 hours</strong> to plan three complex jobs, every day</p>
+        <p className={s.tapeLabel}><span>Before</span> <strong>4 hours</strong> every day to plan three difficult jobs</p>
         <div className={s.tape} aria-hidden="true">{[1, 2, 3, 4].map((h) => <span key={h}>{h} h</span>)}</div>
-        <p className={s.tapeLabel}><strong>30 minutes</strong> for the same three jobs, now that the software plans them</p>
+        <p className={s.tapeLabel}><span>Now</span> <strong>30 minutes</strong> for the same three jobs, because the software makes the plan</p>
         <div className={`${s.tape} ${s.tapeShort}`} aria-hidden="true" />
       </div>
       <div className={s.scaleRow}>
         <figure>
           <Dots />
-          <figcaption><strong>99.8% stock accuracy</strong> Each dot is one stock record in a thousand. The two rings are the ones that were off.</figcaption>
+          <figcaption><strong>99.8% correct stock</strong> Each dot is one stock record. In 1,000 records, only the 2 red ones are wrong.</figcaption>
         </figure>
         <figure>
           <div className={s.sheets} aria-hidden="true">{Array.from({ length: 100 }, (_, i) => <i key={i} className={i % 20 > 16 ? s.saved : ''} />)}</div>
-          <figcaption><strong>Up to 15% less waste</strong> Of every hundred sheets that used to be wasted, up to fifteen now stay in the store.</figcaption>
+          <figcaption><strong>Up to 15% less waste</strong> Think of 100 sheets that were wasted before. Now up to 15 of them are saved. These are the green ones.</figcaption>
         </figure>
       </div>
     </section>
@@ -36,26 +36,26 @@ export function Results() {
 }
 
 const ledger = [
-  ['Control', 'I call five people to find out where one order is.', 'You open one screen and see what is planned, running, and ready to go.'],
-  ['Time', 'My day goes into planning and follow-up.', 'Routine planning, reminders, and approvals follow your rules without you.'],
-  ['Money', 'I find out about waste after the job is done.', 'Material and rates are worked out the same way for every job, before it starts.'],
-  ['Continuity', 'When one person is away, work slows down.', 'The way you work is kept in the system, so the next person can follow it.'],
-  ['Ownership', 'I do not want to depend on a software company for ever.', 'You receive the documentation, the training, and the ownership.'],
-  ['Honesty', 'I need to know if this is worth doing at all.', 'You get a reply within one business day, and a plain no if you do not need new software.'],
+  ['Control', 'I call five people to know where one order is.', 'You open one screen. You see what is planned, what is running, and what is ready.'],
+  ['Time', 'My full day goes in planning and follow-up.', 'Daily planning, reminders, and approvals run by your rules, without you.'],
+  ['Money', 'I know about waste only after the job is finished.', 'Material and rate are calculated before the job starts, in the same way every time.'],
+  ['Non-stop work', 'When one person is on leave, work becomes slow.', 'Your way of working is saved in the system. The next person can follow it.'],
+  ['Ownership', 'I do not want to depend on a software company always.', 'You get the documents, the training, and the ownership.'],
+  ['Honesty', 'I want to know if I really need this.', 'We reply within 1 working day. If you do not need new software, we will tell you.'],
 ];
 
 /** A bahi-khata, the red cloth-bound account book Indian businesses have kept for generations. */
 export function Ledger() {
   return (
     <section id="promise" className={`${s.band} ${s.khata} ${s.anchor}`}>
-      <h2>We owe you more than satisfaction</h2>
-      <p className={s.lead}>A satisfied customer is the least we should deliver. A business that runs without you chasing it is the real debt, so we have written it in the book.</p>
+      <h2>We promise more than a happy customer</h2>
+      <p className={s.lead}>A happy customer is only the minimum. Our real promise is a business that runs without your daily follow-up. So we have written it in our account book.</p>
       <div className={s.book}>
         <table>
-          <thead><tr><th scope="col">Account</th><th scope="col">What you bring us</th><th scope="col">What we owe you</th></tr></thead>
+          <thead><tr><th scope="col">You want</th><th scope="col">Your problem today</th><th scope="col">Our promise</th></tr></thead>
           <tbody>
             {ledger.map(([name, bring, owe]) => (
-              <tr key={name}><th scope="row">{name}</th><td data-label="What you bring us">{bring}</td><td data-label="What we owe you">{owe}</td></tr>
+              <tr key={name}><th scope="row">{name}</th><td data-label="Your problem today">{bring}</td><td data-label="Our promise">{owe}</td></tr>
             ))}
           </tbody>
         </table>
