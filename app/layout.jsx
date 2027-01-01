@@ -18,8 +18,8 @@ const sora = Sora({
   display: 'swap',
 });
 
-const title = 'VP Informatics - Manufacturing Software, ERP Gap Assessment & Industrial IoT';
-const description = orgData.description;
+const title = `Manufacturing Software Company in India | ${orgData.name}`;
+const description = 'VP Informatics builds custom software for manufacturers: production planning, stock, quality, dispatch, and machine monitoring that works with your ERP.';
 
 export const metadata = {
   metadataBase: new URL(siteUrl),

@@ -63,6 +63,8 @@ export const caseStudies = [
     id: 'printing-packaging',
     label: 'Printing & Packaging',
     title: 'End-to-End CRM, Production Management, Dispatch & Invoicing',
+    metaTitle: 'Printing & Packaging ERP Case Study',
+    metaDescription: 'How one system connects customer orders, production planning, job status, dispatch, and invoicing for a printing and packaging business, without Excel.',
     outcome: 'Order-to-Invoice Operational Visibility',
     intro: 'A connected business system that moves customer requirements from CRM into production planning, job execution, dispatch release, and invoicing without relying on scattered spreadsheets or repeated manual follow-ups.',
     problem: ['Sales orders, production requirements, dispatch details, and invoicing were handled across separate tools and manual communication.', 'Production status depended on people asking the right person at the right time.', 'Dispatch and invoice readiness lacked one connected operational view.'],
@@ -77,6 +79,8 @@ export const caseStudies = [
     id: 'pcb-electronics',
     label: 'PCB / Electronics Manufacturing',
     title: 'B2C Order Portal With Admin Production Management',
+    metaTitle: 'PCB Order & Production Software Case Study',
+    metaDescription: 'How PCB orders move from an online customer portal into production, with stage tracking, quality checks, and clear order status in one admin system.',
     outcome: 'Customer Orders Converted Into Controlled Production Workflows',
     intro: 'A system where B2C orders are accepted from a customer-facing portal and then managed through an internal admin production portal for tracking, allocation, quality, and production visibility.',
     problem: ['Orders were accepted digitally but production required separate internal coordination.', 'Admin teams needed a reliable way to convert customer orders into production tasks.', 'Production tracking, quality checks, and order status needed better visibility.'],
@@ -91,6 +95,8 @@ export const caseStudies = [
     id: 'textile-embroidery',
     label: 'Textile / Embroidery / Job Work',
     title: 'Complex Cloth, Yarn, Pieces, Manufacturing & Rate Calculation',
+    metaTitle: 'Embroidery Job Work & Costing Software',
+    metaDescription: 'Case study: software that calculates cloth, yarn, pieces, and job work rates for embroidery, so costing is the same every time and less material is wasted.',
     outcome: 'Consistent Costing With Least-Wastage Planning',
     intro: 'A calculation and planning engine for embroidery and job-work operations where different fabric colors, yarn colors, piece quantities, manufacturing steps, and rate logic must be calculated accurately with minimum wastage.',
     problem: ['Requirement calculation depended on experienced staff and manual judgement.', 'Different cloth colors, yarn combinations, pieces, and job-work rates made costing complex.', 'Waste control required planning intelligence rather than simple manual estimation.'],
@@ -105,6 +111,8 @@ export const caseStudies = [
     id: 'iot-embroidery',
     label: 'Industrial IoT / Embroidery Machine Efficiency',
     title: 'Embroidery Machine Efficiency, Thread Break & Needle/Head Fault Tracking',
+    metaTitle: 'Embroidery Machine Monitoring System',
+    metaDescription: 'See how our IoT system tracks embroidery machine efficiency and thread breaks, and shows which needle and head stopped the machine. Read the case study.',
     outcome: 'Real-Time Visibility Into Machine Stoppages And Efficiency',
     intro: 'An Industrial IoT system for embroidery machines that tracks machine efficiency and identifies thread breaks, including which needle and head caused the stoppage, so teams can act faster and improve production visibility.',
     problem: ['Machine stoppages were not always visible immediately or accurately.', 'Thread breaks affected output, but the exact needle and head issue required manual observation.', 'Production efficiency depended on after-the-fact reporting rather than real-time signals.'],
@@ -157,6 +165,9 @@ export function getCaseStudy(slug) {
   return caseStudies.find((c) => c.id === slug);
 }
 
+// Also used in the titles and descriptions that Google shows.
+export const websitePrice = '₹11,000';
+
 export const products = [
   {
     id: 'whatsapp-crm',
@@ -164,6 +175,8 @@ export const products = [
     accent: 'whatsapp',
     kicker: 'All-In-One WhatsApp CRM',
     title: 'The Complete WhatsApp CRM For Sales & Support',
+    metaTitle: 'WhatsApp CRM Software in India',
+    metaDescription: 'Manage all WhatsApp chats in one shared inbox. Send campaigns, automate replies and follow-ups, and stop losing leads. Made for sales and support teams.',
     titleHighlight: 'WhatsApp CRM',
     outcome: 'Turn WhatsApp Conversations Into Customers',
     intro: 'Manage every WhatsApp conversation, automate marketing, and close more deals — all from one unified platform built for growing businesses.',
@@ -202,6 +215,8 @@ export const products = [
     accent: 'software',
     kicker: 'Professional Static Website',
     title: 'A Professional Business Website, Live In Days',
+    metaTitle: `Static Website Price in India: ${websitePrice}`,
+    metaDescription: `Get a business website for ${websitePrice}. First-year domain, hosting, and business email included, plus contact form, AI chatbot, and mobile-friendly design.`,
     titleHighlight: 'Live In Days',
     outcome: 'A Dependable Online Presence That Works From Day One',
     intro: 'A complete, professionally built static business website — designed, secured, and launched by our team, so you can focus on running the business instead of managing tech.',
@@ -209,7 +224,7 @@ export const products = [
     featuresHeading: 'Why Your Business Needs This',
     pricing: {
       name: 'Complete Business Website Package',
-      price: '₹11,000',
+      price: websitePrice,
       priceNote: 'Domain, hosting & business email for the first year included',
       payLink: 'https://rzp.io/rzp/MNhQ5atH',
       includes: [
