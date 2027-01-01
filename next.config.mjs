@@ -15,6 +15,20 @@ const nextConfig = {
     return [
       { source: '/dayspark', destination: '/dayspark/index.html' },
       { source: '/dayspark/:page(features|faq)', destination: '/dayspark/:page.html' },
+      // The private SEO tracker: plain HTML in public/seo-tracker, with its data behind /api/seo-tracker.
+      { source: '/seo-tracker', destination: '/seo-tracker/index.html' },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: '/seo-tracker/:path*',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+          { key: 'Content-Security-Policy', value: "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" },
+          { key: 'Referrer-Policy', value: 'same-origin' },
+        ],
+      },
     ];
   },
 };

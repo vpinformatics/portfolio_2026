@@ -113,7 +113,14 @@ Create `.env.local` (never commit it) for anything above that needs a real value
 ```
 GOOGLE_SITE_VERIFICATION=      # from Google Search Console
 NEXT_PUBLIC_GA_MEASUREMENT_ID= # e.g. G-XXXXXXX, from Google Analytics
+SEO_TRACKER_PASSWORD=          # opens /seo-tracker, 12 characters or more
 ```
+
+The first two are read while the site is **built**, so the Docker build must receive them. `SEO_TRACKER_PASSWORD` is read while the site **runs**: on the server, put it in a `.env` file next to `docker-compose.yml`.
+
+### SEO tracker
+
+`/seo-tracker` is a private page that saves everything to `data/seo-tracker.json`. On the server that folder is the Docker volume `seo-tracker-data`, so the data stays when a new version is deployed. The deploy job does not copy `docker-compose.yml`, so copy changes to it by hand.
 
 Before going live:
 - Update `siteUrl` in `components/siteData.js` if the domain changes.

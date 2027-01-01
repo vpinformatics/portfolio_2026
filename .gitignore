@@ -19,6 +19,10 @@ yarn-error.log*
 
 # local env files
 .env*.local
+.env
+
+# SEO tracker data (private)
+/data/
 
 # vercel
 .vercel

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SEO tracker | VP Informatics</title>
+  <link rel="icon" href="/icon.png">
+  <link rel="stylesheet" href="/seo-tracker/style.css">
+</head>
+<body>
+  <form id="sign-in" class="sign-in" method="post" hidden>
+    <h1>SEO tracker</h1>
+    <label for="password">Password</label>
+    <input type="password" id="password" autocomplete="current-password" required>
+    <button type="submit" class="primary">Sign in</button>
+    <p id="sign-in-error" role="alert"></p>
+  </form>
+
+  <div id="tracker" hidden>
+    <header class="top">
+      <div>
+        <h1>30 days of SEO, AEO and GEO</h1>
+        <p id="summary"></p>
+      </div>
+      <div class="tools">
+        <label class="start">Start date
+          <input type="date" id="start-date">
+        </label>
+        <button type="button" id="download">Download JSON</button>
+        <button type="button" id="sign-out">Sign out</button>
+      </div>
+    </header>
+
+    <nav id="strip" class="strip" aria-label="All 30 days"></nav>
+
+    <div id="late" class="behind" hidden>
+      <p id="late-text"></p>
+      <button type="button" id="catch-up">Move unfinished days to start today</button>
+    </div>
+
+    <main class="columns">
+      <section class="list" aria-label="Plan">
+        <div class="filters" role="group" aria-label="Filter the plan">
+          <div id="areas" class="areas"></div>
+          <label class="check"><input type="checkbox" id="hide-done"> Hide finished days</label>
+        </div>
+        <div id="weeks"></div>
+      </section>
+      <article id="detail" class="detail" tabindex="-1" aria-label="Selected day"></article>
+    </main>
+  </div>
+
+  <p id="status" class="status" role="status"></p>
+  <script type="module" src="/seo-tracker/app.js"></script>
+</body>
+</html>
