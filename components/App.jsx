@@ -436,7 +436,7 @@ export default function App() {
         <div className="max-w-4xl mx-auto border-t-2 border-slate-950">
           {questions.map((q, idx) => <div key={q[0]} className="border-b border-slate-200">
             <button onClick={() => setActiveFaq(activeFaq === idx ? null : idx)} className="w-full py-5 text-left flex justify-between items-center gap-4"><span className="font-black text-slate-950">{q[0]}</span><span className="text-red-600 font-black text-lg">{activeFaq === idx ? '−' : '+'}</span></button>
-            {activeFaq === idx && <div className="pb-6 text-slate-600 font-medium leading-relaxed">{q[1]}</div>}
+            <div hidden={activeFaq !== idx} className="pb-6 text-slate-600 font-medium leading-relaxed">{q[1]}</div>
           </div>)}
         </div>
       </div>
