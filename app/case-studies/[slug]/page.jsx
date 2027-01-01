@@ -2,11 +2,14 @@ import { notFound } from 'next/navigation';
 import SiteHeader from '../../../components/SiteHeader';
 import SiteFooter from '../../../components/SiteFooter';
 import CaseStudyArticle from '../../../components/CaseStudyArticle';
-import { caseStudies, getCaseStudy, siteUrl, socialImages } from '../../../components/siteData';
+import { businessRef, caseStudies, getCaseStudy, siteUrl, socialImages } from '../../../components/siteData';
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.id }));
 }
+
+// Any other address gets the 404 page (app/not-found.jsx), complete in the HTML.
+export const dynamicParams = false;
 
 export function generateMetadata({ params }) {
   const project = getCaseStudy(params.slug);
@@ -23,6 +26,7 @@ export function generateMetadata({ params }) {
     alternates: { canonical: `/case-studies/${project.id}` },
     openGraph: {
       type: 'article',
+      siteName: 'VP Informatics',
       url,
       title: socialTitle,
       description,
@@ -51,11 +55,32 @@ export default function CaseStudyPage({ params }) {
     ],
   };
 
+  // No dates here, because the page does not show any. Add datePublished and dateModified once it does.
+  const url = `${siteUrl}/case-studies/${project.id}`;
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: project.title,
+    description: project.intro,
+    articleSection: 'Case Studies',
+    about: project.label,
+    image: `${siteUrl}${socialImages[0].url}`,
+    mainEntityOfPage: url,
+    inLanguage: 'en',
+    author: businessRef,
+    publisher: businessRef,
+  };
+
   return (
     <div className="min-h-screen bg-white text-slate-800">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
       <SiteHeader />
       <main className="pt-32 pb-24 px-4">

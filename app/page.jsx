@@ -1,11 +1,12 @@
 import App from '../components/App';
 import { faqData, businessCards } from '../components/liveHomeData';
-import { orgData, logoUrl } from '../components/siteData';
+import { businessId, orgData, logoUrl, siteUrl } from '../components/siteData';
 
 export default function Page() {
   const organizationJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
+    '@id': businessId,
     name: orgData.name,
     legalName: orgData.legalName,
     description: orgData.description,
@@ -38,6 +39,15 @@ export default function Page() {
     },
   };
 
+  // Tells Google which name to show for the whole site.
+  const websiteJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: orgData.name,
+    url: siteUrl,
+    publisher: { '@id': businessId },
+  };
+
   const faqJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -56,6 +66,10 @@ export default function Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
       <script
         type="application/ld+json"
