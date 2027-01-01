@@ -25,6 +25,9 @@ COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
+# The SEO tracker saves its JSON file here. docker-compose.yml mounts a volume on it.
+RUN mkdir -p data && chown nextjs:nodejs data
+
 USER nextjs
 EXPOSE 3000
 CMD ["node", "server.js"]

@@ -3,6 +3,11 @@ services:
     image: ghcr.io/vpinformatics/portfolio_2026:latest
     container_name: vpinformatics-portfolio
     restart: always
+    environment:
+      # Put SEO_TRACKER_PASSWORD=... (12 characters or more) in a .env file next to this file, on the server only.
+      - SEO_TRACKER_PASSWORD=${SEO_TRACKER_PASSWORD:-}
+    volumes:
+      - seo-tracker-data:/app/data
     networks:
       - traefik
     labels:
@@ -12,6 +17,9 @@ services:
       - "traefik.http.routers.vpinformatics-portfolio.tls=true"
       - "traefik.http.routers.vpinformatics-portfolio.tls.certresolver=letsencrypt"
       - "traefik.http.services.vpinformatics-portfolio.loadbalancer.server.port=3000"
+
+volumes:
+  seo-tracker-data:
 
 networks:
   traefik:
