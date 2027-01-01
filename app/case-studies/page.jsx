@@ -11,7 +11,7 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: '/case-studies' },
-  openGraph: { type: 'website', url: `${siteUrl}/case-studies`, title: socialTitle, description, images: socialImages },
+  openGraph: { type: 'website', siteName: 'VP Informatics', url: `${siteUrl}/case-studies`, title: socialTitle, description, images: socialImages },
   twitter: { card: 'summary_large_image', title: socialTitle, description, images: socialImages },
 };
 

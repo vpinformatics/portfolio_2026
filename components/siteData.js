@@ -14,6 +14,10 @@ export const orgData = {
   email: 'vpinformatics365@gmail.com',
 };
 
+// Structured data: one fixed id for the business. The home page describes it in full, other pages point to it.
+export const businessId = `${siteUrl}/#business`;
+export const businessRef = { '@type': 'Organization', '@id': businessId, name: orgData.name, url: siteUrl, logo: logoUrl };
+
 export const navLinks = [
   ['/#outcomes', 'Outcomes'],
   ['/#solutions', 'Solutions'],

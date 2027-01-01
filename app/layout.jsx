@@ -40,9 +40,9 @@ export const metadata = {
     'manufacturing execution system',
     'custom software for manufacturers',
   ],
-  authors: [{ name: 'VP Informatics - +91 96647 43159' }],
-  creator: 'VP Informatics - +91 96647 43159',
-  publisher: 'VP Informatics - +91 96647 43159',
+  authors: [{ name: orgData.name, url: siteUrl }],
+  creator: orgData.name,
+  publisher: orgData.name,
   alternates: {
     canonical: '/',
   },
@@ -60,7 +60,7 @@ export const metadata = {
   openGraph: {
     type: 'website',
     url: siteUrl,
-    siteName: 'VP Informatics - +91 96647 43159',
+    siteName: orgData.name,
     title,
     description,
     locale: 'en_US',
