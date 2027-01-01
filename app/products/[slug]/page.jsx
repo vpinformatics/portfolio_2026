@@ -15,9 +15,9 @@ export function generateMetadata({ params }) {
   const product = getProduct(params.slug);
   if (!product) return {};
 
-  const title = product.label;
+  const title = product.metaTitle || product.label;
   const socialTitle = `${title} | VP Informatics`;
-  const description = `${product.outcome}. ${product.intro}`;
+  const description = product.metaDescription || `${product.outcome}. ${product.intro}`;
   const url = `${siteUrl}/products/${product.id}`;
 
   return {

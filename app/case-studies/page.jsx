@@ -3,9 +3,9 @@ import SiteFooter from '../../components/SiteFooter';
 import SvgIcon from '../../components/SvgIcon';
 import { portfolioSummary, siteUrl, socialImages } from '../../components/siteData';
 
-const title = 'Case Studies';
+const title = 'Manufacturing Software Case Studies';
 const socialTitle = `${title} | VP Informatics`;
-const description = 'Case studies in printing and packaging, PCB, textile, industrial IoT, and corporate gifting: the problem, what we built, and the outcome.';
+const description = 'See how we solved real problems in printing and packaging, PCB, textile, embroidery, and corporate gifting: the problem, what we built, and the result.';
 
 export const metadata = {
   title,

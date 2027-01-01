@@ -1,11 +1,11 @@
 import SiteHeader from '../../components/SiteHeader';
 import SiteFooter from '../../components/SiteFooter';
 import SvgIcon from '../../components/SvgIcon';
-import { products, siteUrl, socialImages } from '../../components/siteData';
+import { products, siteUrl, socialImages, websitePrice } from '../../components/siteData';
 
-const title = 'Products';
+const title = 'WhatsApp CRM, Websites & Business Software';
 const socialTitle = `${title} | VP Informatics`;
-const description = 'WhatsApp CRM and customized software solutions from VP Informatics — websites, business software, and automation for any industry. Plus DaySpark, our free Android alarm app.';
+const description = `See our products: WhatsApp CRM for sales and support, business websites for ${websitePrice}, custom business software, and DaySpark, our free Android alarm app.`;
 
 export const metadata = {
   title,
