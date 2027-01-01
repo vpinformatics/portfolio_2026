@@ -10,6 +10,17 @@ const nextConfig = {
       },
     ],
   },
+  // www is a second copy of the site, so send it to the same page on the main address.
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.vpinformatics.in' }],
+        destination: 'https://vpinformatics.in/:path*',
+        statusCode: 301,
+      },
+    ];
+  },
   // DaySpark's own pages: plain HTML in public/dayspark, built in the vpi-alarm repo by website/build.py.
   async rewrites() {
     return [
