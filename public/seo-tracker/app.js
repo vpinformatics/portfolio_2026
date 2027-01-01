@@ -58,14 +58,14 @@ function say(text, isError = false) {
 
 // Changes go one at a time, so an older answer can never replace a newer one.
 let queue = Promise.resolve();
-function change(url, body, message = 'Saved') {
+function change(url, body, message = 'Saved', method = 'PATCH') {
   const job = queue.then(async () => {
     try {
       const res = await fetch(url, {
-        method: 'PATCH',
+        method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
-        keepalive: true,
+        keepalive: method === 'PATCH', // keepalive cannot send a whole plan (64 KB limit)
       });
       const answer = await res.json();
       if (res.status === 401) showSignIn('You were signed out. Sign in again to save your change.');
@@ -295,6 +295,24 @@ $('download').addEventListener('click', async () => {
   const url = URL.createObjectURL(new Blob([JSON.stringify(plan, null, 2)], { type: 'application/json' }));
   el('a', { href: url, download: `seo-tracker-${today()}.json` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+$('upload').addEventListener('click', () => $('plan-file').click());
+$('plan-file').addEventListener('change', async (e) => {
+  const [file] = e.target.files;
+  e.target.value = ''; // so the same file can be chosen again
+  if (!file) return;
+  let next;
+  try {
+    next = JSON.parse(await file.text());
+  } catch {
+    say('That file is not valid JSON.', true);
+    return;
+  }
+  if (!confirm(`Replace the whole plan with "${file.name}"? Ticks and notes come from the file. The server keeps a copy of the old plan.`)) return;
+  flushNotes();
+  await queue;
+  if (await change(API, next, 'The new plan is saved', 'PUT')) redraw();
 });
 
 // ---------- signing in and out ----------
