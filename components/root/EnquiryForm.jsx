@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import rootStyles from './root.module.css';
+import { trackEvent } from '../../lib/analytics';
 
 // The first value is what the webhook receives. The second is only what the visitor reads.
 const challenges = [
@@ -51,6 +52,7 @@ export default function EnquiryForm({ styles: s = rootStyles }) {
         }),
       });
       if (!res.ok) throw new Error('Request failed');
+      trackEvent('generate_lead', { form_name: 'enquiry' });
       const text = `Hi, I just submitted an ERP Gap Assessment request.\nName: ${data.name}\nCompany: ${data.company}\nChallenge: ${data.challenge}`;
       setData(empty);
       setCaptcha(newSum());

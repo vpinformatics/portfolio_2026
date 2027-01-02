@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { trackEvent } from '../lib/analytics';
 
 const WEBHOOK_URL = 'https://automation.vpinformatics.in/webhook/companyInfo';
 
@@ -191,6 +192,7 @@ export default function ChatWidget() {
     setFormError('');
     const mobile = typedMobile || newSessionNumber();
     setProfile({ name, email, mobile, isSessionMobile: !typedMobile });
+    trackEvent('chat_start');
     setMessages([{ role: 'bot', text: `Hi ${name.split(' ')[0]} — ask me anything about VP Informatics, our solutions, or past projects.` }]);
   };
 

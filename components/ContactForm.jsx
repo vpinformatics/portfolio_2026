@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import s from './home/home.module.css';
+import { trackEvent } from '../lib/analytics';
 
 const WEBHOOK_URL = 'https://automation.vpinformatics.in/webhook/ContactUsWeb';
 
@@ -64,6 +65,7 @@ export default function ContactForm() {
         }),
       });
       if (!res.ok) throw new Error('Request failed');
+      trackEvent('generate_lead', { form_name: 'workflow_review' });
       const text = `Hi, I filled the form on your website.\nName: ${form.name}\nCompany: ${form.company}\nTopic: ${form.challenge}`;
       setWhatsappUrl(`https://wa.me/919664743159?text=${encodeURIComponent(text)}`);
       setStatus('sent');
@@ -74,12 +76,18 @@ export default function ContactForm() {
     }
   };
 
+  // The link itself has no name in it, because Analytics records link addresses.
+  const openWhatsapp = (e) => {
+    e.preventDefault();
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+  };
+
   if (status === 'sent') {
     return (
       <div role="status" className={s.sent}>
         <h3>We got your letter</h3>
         <p>We will reply within 1 working day. If it is urgent, send us a WhatsApp message. Your details are already written in it.</p>
-        <div className={s.knotEnd}><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={s.button}>Continue on WhatsApp</a></div>
+        <div className={s.knotEnd}><a href="https://wa.me/919664743159" target="_blank" rel="noopener noreferrer" className={s.button} onClick={openWhatsapp}>Continue on WhatsApp</a></div>
       </div>
     );
   }

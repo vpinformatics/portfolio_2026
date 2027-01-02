@@ -7,6 +7,7 @@ import AnimatedSection from './AnimatedSection';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import { faqData, businessCards, portfolioSummary } from './liveHomeData';
+import { trackEvent } from '../lib/analytics';
 
 function SectionLabel({ children, dark }) {
   return (
@@ -126,6 +127,7 @@ export default function App() {
         }),
       });
       if (!res.ok) throw new Error('Request failed');
+      trackEvent('generate_lead', { form_name: 'home' });
       setFormSubmitted(true);
       const waMessage = `Hi, I just submitted an ERP Gap Assessment request.\nName: ${formData.name}\nCompany: ${formData.company}\nChallenge: ${formData.challenge}`;
       setFormData({ name: '', company: '', phone: '', email: '', challenge: 'ERP Limitations', message: '' });

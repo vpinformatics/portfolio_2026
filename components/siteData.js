@@ -32,6 +32,7 @@ export const exploreLinks = [
   ['/custom-software-solutions', 'Custom Software Solutions'],
   ['/technical-overview', 'Technical Overview'],
   ['/dayspark', 'DaySpark Android App'],
+  ['/privacy', 'Privacy'],
 ];
 
 export const faqData = [
