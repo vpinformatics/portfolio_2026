@@ -102,6 +102,7 @@ function flushNotes() {
 function drawOverview() {
   const finished = plan.days.filter((d) => d.completedOn).length;
   const steps = plan.days.flatMap((d) => d.steps);
+  $('title').textContent = `${plan.days.length} days of SEO, AEO and GEO`;
   $('summary').textContent = `${finished} of ${plan.days.length} days finished. ${steps.filter((s) => s.done).length} of ${steps.length} steps done.`;
   $('start-date').value = plan.startDate;
 

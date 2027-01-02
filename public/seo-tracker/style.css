@@ -85,12 +85,11 @@ h1 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
 .sign-in button { margin-top: 0.4rem; }
 .sign-in p { min-height: 1.55em; color: var(--red-text); }
 
-/* ---------- the 30 bars: each one fills as its steps are ticked ---------- */
+/* ---------- one bar for each day: each one fills as its steps are ticked ---------- */
 
-.strip { display: flex; gap: 4px; margin: 1.75rem 0 1.5rem; }
+.strip { display: flex; flex-wrap: wrap; gap: 8px 4px; margin: 1.75rem 0 1.5rem; }
 .tick {
-  flex: 1 1 0;
-  min-width: 0;
+  flex: 0 0 1.5rem; /* every bar the same width; a long plan goes on to a second line */
   min-height: 0;
   padding: 0;
   border: 0;
@@ -203,7 +202,8 @@ textarea { display: block; width: 100%; resize: vertical; }
 }
 @media (max-width: 560px) {
   body { padding-top: 1.25rem; }
-  .strip { gap: 2px; }
+  .strip { gap: 8px 2px; }
+  .tick { flex-basis: 1rem; }
   .tick.new-week { margin-left: 5px; }
   .bar { height: 52px; border-radius: 2px; }
   .num { font-size: 0; margin-top: 3px; }
