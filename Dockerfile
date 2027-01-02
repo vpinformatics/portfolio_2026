@@ -9,6 +9,8 @@ FROM node:20-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# Google Analytics 4. The ID is public: every visitor can see it in the page.
+ARG NEXT_PUBLIC_GA_MEASUREMENT_ID=G-0L5M9ENF5Q
 RUN npm run build
 
 # --- runner ---
