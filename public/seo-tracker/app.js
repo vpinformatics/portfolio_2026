@@ -117,8 +117,8 @@ function drawOverview() {
 // The bars stay in place between updates, so their height can move smoothly.
 function drawStrip() {
   const strip = $('strip');
-  if (!strip.children.length) {
-    strip.append(...plan.days.map((d) => el('button', { type: 'button', onclick: () => select(d.day) },
+  if (strip.children.length !== plan.days.length) { // first time, or an uploaded plan of another length
+    strip.replaceChildren(...plan.days.map((d) => el('button', { type: 'button', onclick: () => select(d.day) },
       el('span', { className: 'bar' }, el('span', { className: 'fill' })),
       el('span', { className: 'num' }, String(d.day)))));
   }
@@ -240,6 +240,7 @@ function drawSteps() {
 
 function redraw() {
   flushNotes();
+  if (!getDay(selected)) selected = 1; // an uploaded plan can be shorter
   drawOverview();
   drawDetail();
 }
